@@ -71,7 +71,7 @@ header .wrap{display:flex;align-items:center;gap:18px;min-height:64px;flex-wrap:
 .pin svg{width:16px;height:16px;fill:var(--brown)}
 .cta{text-align:center;margin-top:clamp(32px,5vw,56px)}
 .cta .pillbtn,.pillbtn.dark{background:var(--brown);color:var(--white)}
-.pillbtn.dark{margin-top:12px}.pillbtn.dark:hover{background:var(--ink)}
+.hero .btns{display:flex;flex-direction:column;align-items:center;gap:12px}.hero .btns .pillbtn{width:min(100%,300px);min-height:52px}.pillbtn.dark:hover{background:var(--ink)}
 @media(max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr)}.about .side{order:-1}}
 
 /* portfolio */
@@ -173,8 +173,10 @@ dialog .x{position:absolute;top:-54px;right:0;width:44px;height:44px;border-radi
       <p class="role" id="heroRole">Travel UGC creator</p>
       <p class="sub" id="heroSub">London-based content creator</p>
       <div class="icons" id="icons"></div>
-      <a class="pillbtn" href="#contact" id="heroMail">WORK WITH ME</a>
-      <a class="pillbtn dark" href="#portfolio">VIEW MY PORTFOLIO</a>
+      <div class="btns">
+        <a class="pillbtn" href="#contact" id="heroMail">WORK WITH ME</a>
+        <a class="pillbtn dark" href="#portfolio">VIEW MY PORTFOLIO</a>
+      </div>
     </div>
   </div></div>
   <div class="about"><div class="wrap">
