@@ -155,7 +155,7 @@ dialog .x{position:absolute;top:-54px;right:0;width:44px;height:44px;border-radi
 .pgrid .pcap{position:absolute;left:0;right:0;bottom:0;padding:30px 12px 12px;background:linear-gradient(transparent,rgba(40,28,22,.62));color:#fff;font:500 12px/1.3 var(--caps);letter-spacing:.14em;text-transform:uppercase;text-align:center}
 .hero .photo img{object-position:50% 40%}
 .aboutlist{margin:6px auto 0;padding-left:1.1em;max-width:52ch;text-align:left;font-size:17px;line-height:1.6}.aboutlist li{margin-top:10px}.aboutlist li::marker{color:var(--gold)}
-.about .places .wrap,.about .deliver .wrap{display:block}.places{padding:34px 0 6px;text-align:center}.plist{font:400 clamp(20px,2.4vw,28px)/1.6 var(--serif);color:var(--brown);max-width:980px;margin:0 auto}.plist .dot{color:var(--gold);margin:0 .5em}
+.about .places .wrap,.about .deliver .wrap{display:block}.places{padding:34px 0 6px;text-align:center}.plist{font:400 clamp(20px,2.4vw,28px)/1.6 var(--serif);color:var(--brown);max-width:980px;margin:0 auto}.plist .pl{white-space:nowrap}.plist .dot{color:var(--gold);margin:0 .5em}
 .deliver{padding:44px 0 10px;text-align:center}.deliver h2{font:400 clamp(30px,4vw,44px)/1.1 var(--serif);color:var(--brown);margin-bottom:22px}
 .dgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;text-align:left}.dcard{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:20px}.dcard b{display:block;font:400 21px/1.2 var(--serif);color:var(--brown);margin-bottom:6px}.dcard p{margin:0;color:var(--soft);font-size:15px}
 @media(max-width:860px){.dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:460px){.dgrid{grid-template-columns:minmax(0,1fr)}}
@@ -264,7 +264,7 @@ $('heroRole').textContent = S.role || 'Travel UGC creator';
 $('heroSub').textContent = S.subline || '';
 $('hiii').textContent = "Hey, I'm " + S.name;
 $('where').textContent = 'Based in ' + S.location;
-$('places').innerHTML = (S.places||[]).map(esc).join('<span class="dot">·</span>');
+$('places').innerHTML = (S.places||[]).map(p => `<span class="pl">${esc(p)}</span>`).join('<span class="dot">·</span>');
 $('deliver').innerHTML = (S.deliver||[]).map(([t,d]) => `<div class="dcard"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('');
 $('aboutText').hidden = !(S.about||[]).length;
 $('aboutText').innerHTML = (S.about||[]).length ? `<ul class="aboutlist">${S.about.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : '<div class="blank">Your description goes here</div>';
