@@ -173,7 +173,7 @@ dialog.wide{width:min(94vw,900px)}dialog.wide video{aspect-ratio:16/9}
   <p class="hi">Hi, I'm</p>
   <h1 id="name">Nav Jassy</h1>
   <p class="role">UGC creator</p>
-  <p class="sub" id="sub">London-based content creator</p>
+  <p class="sub" id="sub">London based content creator</p>
   <div class="photo" id="photo"></div>
   <a class="btn" href="#contact">Let's work together ✈</a>
   <div class="links" id="links"></div>
@@ -213,7 +213,7 @@ dialog.wide{width:min(94vw,900px)}dialog.wide video{aspect-ratio:16/9}
   </form>
 </div></div></section>
 </main>
-<footer><p id="fname">Nav Jassy</p><p>London-based UGC creator</p></footer>
+<footer><p id="fname">Nav Jassy</p><p>London based UGC creator</p></footer>
 <dialog id="dlg"><button class="x" id="dlgx" aria-label="Close">✕</button><video id="dlgv" controls playsinline></video></dialog>
 
 <script>
@@ -268,7 +268,7 @@ $('stickers').innerHTML = PLACE.map(([k,l,t,s,d,r1,r2,c]) => `<div class="stk ${
 
 /* hero */
 $('name').textContent = full; $('fname').textContent = full;
-$('sub').textContent = S.subline || 'London-based content creator';
+$('sub').textContent = S.subline || 'London based content creator';
 const photo = src => src ? `<img src="${esc(src)}" alt="${esc(full)}">` : '<span class="slot">Your photo here</span>';
 $('photo').innerHTML = photo(S.hero_photo);
 if (/\.png$/i.test(S.hero_photo||'')) $('photo').classList.add('cut');
