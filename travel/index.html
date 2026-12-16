@@ -32,7 +32,7 @@ header .wrap{display:flex;align-items:center;gap:18px;min-height:64px;flex-wrap:
 .top a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;text-decoration:none;font:500 13px var(--caps);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
 .top a:hover{color:var(--gold)}
 .top a[aria-current=page]{background:var(--brown);color:var(--white)}
-@media(max-width:560px){header .wrap{padding-block:8px;gap:6px}.logo{width:100%;text-align:center;margin:0}.top{margin:0 auto}}
+@media(max-width:560px){header .wrap{padding-block:8px;gap:6px}.logo{width:100%;text-align:center;margin:0}.top{margin:0 auto;flex-wrap:wrap;justify-content:center;gap:4px}.top .lg{display:none}}
 
 .view[hidden]{display:none}
 
@@ -70,7 +70,8 @@ header .wrap{display:flex;align-items:center;gap:18px;min-height:64px;flex-wrap:
 .pin{display:flex;justify-content:center;gap:8px;align-items:center;margin-top:14px;color:var(--soft);font-size:15px}
 .pin svg{width:16px;height:16px;fill:var(--brown)}
 .cta{text-align:center;margin-top:clamp(32px,5vw,56px)}
-.cta .pillbtn{background:var(--brown);color:var(--white)}
+.cta .pillbtn,.pillbtn.dark{background:var(--brown);color:var(--white)}
+.pillbtn.dark{margin-top:12px}.pillbtn.dark:hover{background:var(--ink)}
 @media(max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr)}.about .side{order:-1}}
 
 /* portfolio */
@@ -150,7 +151,7 @@ dialog::backdrop{background:rgba(40,30,26,.88)}
 dialog video{width:100%;aspect-ratio:9/16;background:#000;border-radius:14px}
 dialog .x{position:absolute;top:-54px;right:0;width:44px;height:44px;border-radius:50%;border:1px solid #fff;background:none;color:#fff;cursor:pointer;font-size:18px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.top a.back{border:1px solid currentColor;border-radius:999px;padding:6px 14px;white-space:nowrap}
+.top a.back{background:var(--brown);color:var(--white);white-space:nowrap}.top a.back:hover{background:var(--ink);color:var(--white)}
 </style>
 </head>
 <body>
@@ -158,9 +159,8 @@ dialog .x{position:absolute;top:-54px;right:0;width:44px;height:44px;border-radi
   <a class="logo" href="#home" id="logo">Nav Jassy</a>
   <nav class="top" aria-label="Pages">
     <a href="#portfolio" data-v="portfolio">Travel portfolio</a>
-    <a href="#photos" data-v="photos">Travel photos</a>
     <a href="#contact" data-v="contact">Contact</a>
-    <a href="../" class="back">← Lifestyle portfolio</a>
+    <a href="../" class="back">← Lifestyle<span class="lg">&nbsp;UGC portfolio</span></a>
   </nav>
 </div></header>
 
@@ -174,6 +174,7 @@ dialog .x{position:absolute;top:-54px;right:0;width:44px;height:44px;border-radi
       <p class="sub" id="heroSub">London-based content creator</p>
       <div class="icons" id="icons"></div>
       <a class="pillbtn" href="#contact" id="heroMail">WORK WITH ME</a>
+      <a class="pillbtn dark" href="#portfolio">VIEW MY PORTFOLIO</a>
     </div>
   </div></div>
   <div class="about"><div class="wrap">
@@ -193,13 +194,14 @@ dialog .x{position:absolute;top:-54px;right:0;width:44px;height:44px;border-radi
 
 <section class="view" id="v-portfolio" hidden>
   <div class="pagehead"><p class="kick">Selected work</p><h1>Travel portfolio</h1></div>
-  <div class="niches"><div class="wrap" id="niches" role="group" aria-label="Niche"></div></div>
+  <div class="niches"><div class="wrap nbar" id="niches" role="group" aria-label="Niche"></div></div>
   <div class="wrap"><p class="catintro" id="catintro"></p></div>
   <div class="wrap rows" id="rows"></div>
 </section>
 
 <section class="view" id="v-photos" hidden>
   <div class="pagehead"><p class="kick">UGC photography</p><h1>Travel photos</h1></div>
+  <div class="niches"><div class="wrap nbar" role="group" aria-label="Niche"></div></div>
   <div class="wrap rows" id="prows"></div>
 </section>
 
@@ -259,7 +261,9 @@ $('heroMail').href = 'mailto:' + em; $('heroMail').innerHTML = 'EMAIL ME:<br>' +
 
 /* portfolio */
 let group = G[0].id;
-$('niches').innerHTML = G.map(g => `<button class="niche" data-g="${g.id}">${esc(g.name)}</button>`).join('');
+const TABS = [...G.map(g => [g.id, g.name]), ['photos', 'Travel photos']];
+for (const bar of document.querySelectorAll('.nbar')) bar.innerHTML = TABS.map(([id,n]) => `<button class="niche" data-g="${id}">${esc(n)}</button>`).join('');
+const markTab = id => { for (const b of document.querySelectorAll('.nbar .niche')) b.setAttribute('aria-pressed', b.dataset.g === id); };
 function card(v, i){
   const media = v.src
     ? `<button class="vid" data-i="${i}" aria-label="Play ${esc(v.product)}">${v.poster?`<img src="${esc(v.poster)}" alt="" loading="lazy">`:`<video src="${esc(v.src)}" muted playsinline preload="metadata"></video>`}<span class="play"></span></button>`
@@ -267,7 +271,7 @@ function card(v, i){
   return `<div class="item${v.shape==='wide'?' wide':''}">${media}<div class="cap"><b>${esc(v.product)}</b><span class="tag">${esc(v.style)}</span>${v.hook?`<p class="hook">“${esc(v.hook)}”</p>`:''}</div></div>`;
 }
 function renderPortfolio(){
-  for (const b of $('niches').querySelectorAll('.niche')) b.setAttribute('aria-pressed', b.dataset.g === group);
+  markTab(group);
   const g = G.find(x => x.id === group);
   $('catintro').textContent = g.intro || '';
   const vids = V.map((v,i) => [v,i]).filter(([v]) => v.cat === g.id);
@@ -278,7 +282,7 @@ function renderPortfolio(){
   requestAnimationFrame(() => { for (const r of document.querySelectorAll('.rail')) { const ar = r.previousElementSibling.querySelector('.arrows'); if (ar) ar.style.visibility = r.scrollWidth > r.clientWidth + 4 ? '' : 'hidden'; } });
 }
 $('rows').addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (!b) return; const r = $('rail' + b.dataset.r); r.scrollBy({left: +b.dataset.d * r.clientWidth * .8, behavior: 'smooth'}); });
-$('niches').addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (b) { location.hash = b.dataset.g; } });
+for (const bar of document.querySelectorAll('.nbar')) bar.addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (b) { location.hash = b.dataset.g; } });
 
 /* photos */
 $('prows').innerHTML = G.map(g => [g, P.filter(p => p.cat === g.id)]).filter(([,ps]) => ps.length).sort((a,b) => b[1].some(p=>p.src) - a[1].some(p=>p.src)).map(([g,ps]) => `<div class="row"><div class="rowhead"><h2>Examples: <span>${esc(g.name)}</span></h2></div><div class="pgrid">${ps.map(p => `<figure>${p.src?`<img src="${esc(p.src)}" alt="${esc(p.title)}" loading="lazy">`:`<figcaption>${esc(p.title)} · coming soon</figcaption>`}</figure>`).join('')}</div></div>`).join('');
@@ -289,8 +293,9 @@ function route(){
   if (G.some(g => g.id === h)) { group = h; view = 'portfolio'; }
   if (!['home','portfolio','photos','contact'].includes(view)) view = 'home';
   for (const s of document.querySelectorAll('.view')) s.hidden = s.id !== 'v-' + view;
-  for (const a of document.querySelectorAll('.top a')) { if (a.dataset.v === view) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); }
+  for (const a of document.querySelectorAll('.top a')) { if (a.dataset.v === (view === 'photos' ? 'portfolio' : view)) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); }
   if (view === 'portfolio') renderPortfolio();
+  if (view === 'photos') markTab('photos');
   window.scrollTo(0, 0);
 }
 addEventListener('hashchange', route); route();
