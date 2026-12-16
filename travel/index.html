@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nav Jassy · Travel UGC portfolio</title>
+<meta name="claude:search" content="A travel UGC creator portfolio website with top tabs for home, travel portfolio, travel photos and contact. Home shows the creator's photo on an ivory satin background with an about-me section underneath; the portfolio has tabs for hotels, Airbnb and travel essentials, each split into described subsections with a sliding row of vertical videos. Ivory, brown and gold palette with an elegant serif.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Jost:wght@400;500&family=Questrial&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--taupe:#f4efe8;--ivory:#fbf8f3;--brown:#6b4e45;--ink:#3d2c27;--soft:#7d6a62;--white:#fffdfb;--line:#e3d9cd;--gold:#a8865a;--caps:Jost,"Helvetica Neue",Arial,sans-serif;
+--serif:"Gilda Display",Didot,Georgia,serif;--sans:Questrial,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--taupe);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,p,ul{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--brown);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(4vw,16px)}
+.serif{font-family:var(--serif);color:var(--brown);font-weight:400}
+.pillbtn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 26px;border-radius:999px;border:0;background:var(--white);color:var(--ink);text-decoration:none;font-size:13px;letter-spacing:.04em;cursor:pointer;line-height:1.2;text-align:center}
+.pillbtn:hover{background:var(--brown);color:var(--white)}
+
+/* top tabs */
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--white) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:18px;min-height:64px;flex-wrap:wrap}
+.logo{font:400 26px var(--serif);color:var(--brown);text-decoration:none;margin-right:auto}
+.top{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.top a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;text-decoration:none;font:500 13px var(--caps);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.top a:hover{color:var(--gold)}
+.top a[aria-current=page]{background:var(--brown);color:var(--white)}
+@media(max-width:560px){header .wrap{padding-block:8px;gap:6px}.logo{width:100%;text-align:center;margin:0}.top{margin:0 auto}}
+
+.view[hidden]{display:none}
+
+/* home hero on silk */
+.silk{background:#ebe4dc url(photos/silk.jpg) center/cover}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(36px,6vw,80px)}
+.hero .photo{aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:rgba(255,255,255,.35);box-shadow:0 30px 60px -30px rgba(61,44,39,.45)}
+.slot{width:100%;height:100%;display:grid;place-items:center;border:2px dashed rgba(107,78,69,.35);border-radius:28px;color:var(--soft);font-size:14px}
+.hero .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero .txt{text-align:center}
+.hero h1{font:400 clamp(44px,5.6vw,74px)/1.1 var(--serif);color:var(--brown);white-space:nowrap}
+.hero .role{font:400 clamp(28px,3.4vw,44px)/1.1 var(--serif);color:var(--brown);margin-top:6px}
+.hero .sub{margin:14px auto 18px;max-width:30ch;color:var(--soft);font-size:17px}
+.icons{display:flex;justify-content:center;gap:14px;margin-bottom:18px}
+.icons a{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;color:var(--brown)}
+.icons svg{width:20px;height:20px;fill:currentColor}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .photo{max-width:420px;width:100%;margin:0 auto}}
+
+/* about */
+.about{padding-block:clamp(48px,7vw,96px);background:var(--taupe)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(28px,5vw,64px);align-items:center}
+.about h2{font:400 clamp(42px,5.5vw,64px)/1.05 var(--serif);color:var(--brown);display:flex;align-items:center;justify-content:center;gap:16px}
+.about h2 svg{width:.9em;height:.9em;stroke:var(--brown);fill:none;stroke-width:1.4}
+.about .body{text-align:center}
+.about .body p{margin-top:14px;font-size:17px}
+.blank{margin-top:22px;min-height:180px;border:2px dashed rgba(107,78,69,.3);border-radius:18px;display:grid;place-items:center;color:var(--soft);font-size:14px}
+.about h3{font:400 26px var(--serif);color:var(--brown);margin:26px 0 10px}
+.about ul{list-style:none;padding:0;display:grid;gap:6px;text-align:left;max-width:520px;margin:0 auto}
+.about li{padding-left:22px;position:relative}
+.about li::before{content:"";position:absolute;left:4px;top:.65em;width:7px;height:7px;border-radius:50%;background:var(--brown)}
+.about .tagline{margin-top:24px;font-size:18px}
+.about .tagline em{font-weight:700}
+.round{width:100%;max-width:300px;aspect-ratio:1;border-radius:50%;overflow:hidden;margin:0 auto;background:var(--ivory)}
+.round img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.pin{display:flex;justify-content:center;gap:8px;align-items:center;margin-top:14px;color:var(--soft);font-size:15px}
+.pin svg{width:16px;height:16px;fill:var(--brown)}
+.cta{text-align:center;margin-top:clamp(32px,5vw,56px)}
+.cta .pillbtn{background:var(--brown);color:var(--white)}
+@media(max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr)}.about .side{order:-1}}
+
+/* portfolio */
+.pagehead{padding-block:clamp(40px,6vw,80px);text-align:center;max-width:none;background:#efe9e0 url(photos/silk.jpg) center/cover}
+.kick{font:500 12px var(--caps);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.pagehead h1{font:400 clamp(42px,6vw,72px)/1.05 var(--serif);color:var(--brown)}
+.niches{position:sticky;top:64px;z-index:20;background:color-mix(in srgb,var(--white) 94%,transparent);backdrop-filter:blur(8px);margin-top:22px;border-block:1px solid var(--line)}
+.niches .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:10px;justify-content:safe center}
+.niche{flex:none;min-height:46px;padding:0 24px;border-radius:999px;border:1px solid var(--line);background:var(--white);color:var(--ink);font:500 13px var(--caps);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.niche:hover{border-color:var(--brown);color:var(--ink)}
+.niche[aria-pressed=true]{background:var(--brown);border-color:var(--brown);color:var(--white)}
+@media(max-width:560px){.niches{top:108px}.niches .wrap{flex-wrap:wrap;justify-content:center}.niche{padding:0 16px;min-height:42px;font-size:12px;letter-spacing:.1em}.top a{padding:0 10px;font-size:12px;letter-spacing:.08em}}
+.rows{padding-block:clamp(28px,4vw,56px) clamp(48px,6vw,88px)}
+.row+.row{margin-top:clamp(48px,6vw,88px)}
+.row{border-top:1px solid var(--line);padding-top:clamp(22px,3vw,32px)}
+.num{display:block;font:500 12px var(--caps);letter-spacing:.24em;color:var(--gold);margin-bottom:8px}
+.row h2{font:400 clamp(34px,4.5vw,52px)/1.1 var(--serif);color:var(--brown);margin-bottom:18px}
+.row h2 span{font-size:.62em}
+.catintro{text-align:center;color:var(--soft);font-size:17px;max-width:56ch;margin:clamp(28px,4vw,44px) auto 0}
+.rowhead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:18px}
+.row .desc{color:var(--soft);font-size:16px;max-width:56ch;margin-top:6px}
+.arrows{display:flex;gap:8px;flex:none}
+.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--ivory);color:var(--brown);cursor:pointer;font-size:18px;line-height:1}
+.arrows button:hover{background:var(--brown);color:var(--white);border-color:var(--brown)}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px;overscroll-behavior-x:contain}
+.rail::-webkit-scrollbar{display:none}
+.item{flex:0 0 clamp(190px,21vw,240px);scroll-snap-align:start}
+.cap{padding:12px 2px 0}
+.cap b{display:block;font:400 21px/1.2 var(--serif);color:var(--brown)}
+.cap .tag{display:inline-block;margin-top:8px;font:500 11px var(--caps);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.cap .hook{margin-top:8px;font-size:14px;line-height:1.45;color:var(--soft);font-style:italic}
+@media(max-width:560px){.item{flex-basis:66vw}.rowhead .arrows{display:none}}
+.vid{all:unset;box-sizing:border-box;position:relative;display:block;width:100%;aspect-ratio:9/16;overflow:hidden;border-radius:18px;background:linear-gradient(165deg,#f3ece2,#d8c8b4);cursor:pointer;box-shadow:0 18px 30px -22px rgba(61,44,39,.5)}
+.vid img,.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.item.wide{flex-basis:clamp(340px,40vw,430px)}
+.item.wide .vid{aspect-ratio:16/9}
+@media(max-width:560px){.item.wide{flex-basis:88vw}}
+dialog.wide{width:min(94vw,900px)}
+dialog.wide video{aspect-ratio:16/9}
+.vid .play{position:absolute;left:50%;top:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;background:rgba(40,30,26,.55);display:grid;place-items:center}
+.vid .play::after{content:"";border-left:12px solid #fff;border-block:8px solid transparent;margin-left:3px}
+.vid .soon{position:absolute;inset:auto 0 14px;font-size:12px;color:var(--white);text-align:center;letter-spacing:.06em;text-transform:uppercase}
+.vid .ini{position:absolute;inset:0;display:grid;place-items:center;font:400 72px var(--serif);color:rgba(255,255,255,.55)}
+.vid:hover,.vid:focus-visible{outline:2px solid var(--brown);outline-offset:-2px}
+
+/* photos */
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pgrid figure{margin:0;aspect-ratio:4/5;background:linear-gradient(165deg,#f3ece2,#d8c8b4);position:relative;overflow:hidden;border-radius:14px}
+.pgrid img{width:100%;height:100%;object-fit:cover}
+.pgrid figcaption{position:absolute;inset:auto 8px 12px;font-size:13px;color:var(--white);text-align:center}
+
+/* contact */
+.contact .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);padding-block:clamp(40px,6vw,88px)}
+.steps{list-style:none;padding:0;margin-top:22px;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start}
+.steps b{width:36px;height:36px;border-radius:50%;background:var(--white);display:grid;place-items:center;font:400 18px var(--serif);color:var(--brown)}
+.card{background:var(--ivory);border-radius:24px;padding:clamp(22px,4vw,40px)}
+.card h2{font:400 clamp(32px,4vw,44px)/1.1 var(--serif);color:var(--brown)}
+.card .mail{display:block;margin:8px 0 20px;color:var(--soft)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:grid;gap:5px;font-size:14px;color:var(--soft)}
+label.full{grid-column:1/-1}
+input,textarea{font-size:16px;min-height:48px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--white)}
+input:focus,textarea:focus{border-color:var(--brown);outline:none}
+textarea{min-height:120px;resize:vertical}
+form .pillbtn{grid-column:1/-1;justify-self:start;background:var(--brown);color:var(--white);font-size:15px}
+.status{grid-column:1/-1;min-height:1.4em}
+@media(max-width:760px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:460px){form{grid-template-columns:minmax(0,1fr)}}
+
+footer{background:var(--ivory);border-top:1px solid var(--line);text-align:center;padding:28px 16px;color:var(--soft);font-size:14px}
+footer p:first-child{font:400 24px var(--serif);color:var(--brown);margin-bottom:4px}
+
+dialog{border:0;padding:0;background:transparent;width:min(92vw,400px)}
+dialog::backdrop{background:rgba(40,30,26,.88)}
+dialog video{width:100%;aspect-ratio:9/16;background:#000;border-radius:14px}
+dialog .x{position:absolute;top:-54px;right:0;width:44px;height:44px;border-radius:50%;border:1px solid #fff;background:none;color:#fff;cursor:pointer;font-size:18px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#home" id="logo">Nav Jassy</a>
+  <nav class="top" aria-label="Pages">
+    <a href="#portfolio" data-v="portfolio">Travel portfolio</a>
+    <a href="#photos" data-v="photos">Travel photos</a>
+    <a href="#contact" data-v="contact">Contact</a>
+  </nav>
+</div></header>
+
+<main>
+<section class="view" id="v-home">
+  <div class="silk hero"><div class="wrap">
+    <div class="photo" id="heroPhoto"></div>
+    <div class="txt">
+      <h1 id="heroName">Nav Jassy</h1>
+      <p class="role" id="heroRole">Travel UGC creator</p>
+      <p class="sub" id="heroSub">London-based content creator</p>
+      <div class="icons" id="icons"></div>
+      <a class="pillbtn" href="#contact" id="heroMail">WORK WITH ME</a>
+    </div>
+  </div></div>
+  <div class="about"><div class="wrap">
+    <div class="body">
+      <h2><span id="hiii">Hiii, I'm Nav</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.3-9.2C1.4 7.4 3.6 4 7 4c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.4 0 5.6 3.4 4.3 6.8C19.5 15.4 12 20 12 20z"/></svg></h2>
+      <div id="aboutText"></div>
+      <h3>What I film</h3><ul id="offers"></ul>
+    </div>
+    <div class="side">
+      <div class="round" id="roundPhoto"></div>
+      <p class="pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span id="where"></span></p>
+    </div>
+  </div>
+  <div class="cta"><a class="pillbtn" href="#portfolio">VIEW MY TRAVEL PORTFOLIO</a></div>
+  </div>
+</section>
+
+<section class="view" id="v-portfolio" hidden>
+  <div class="pagehead"><p class="kick">Selected work</p><h1>Travel portfolio</h1></div>
+  <div class="niches"><div class="wrap" id="niches" role="group" aria-label="Niche"></div></div>
+  <div class="wrap"><p class="catintro" id="catintro"></p></div>
+  <div class="wrap rows" id="rows"></div>
+</section>
+
+<section class="view" id="v-photos" hidden>
+  <div class="pagehead"><p class="kick">UGC photography</p><h1>Travel photos</h1></div>
+  <div class="wrap rows" id="prows"></div>
+</section>
+
+<section class="view contact" id="v-contact" hidden><div class="wrap">
+  <div>
+    <h1 class="serif" style="font-size:clamp(42px,6vw,68px);line-height:1.05">I can't wait to work with you!</h1>
+    <ol class="steps">
+      <li><b>1</b><span>We agree the stay or product, deliverables, budget and usage.</span></li>
+      <li><b>2</b><span>I send a shot list, hooks and script for approval before I travel.</span></li>
+      <li><b>3</b><span>I film, edit and send a watermarked draft.</span></li>
+      <li><b>4</b><span>After any changes, you get the final files.</span></li>
+    </ol>
+  </div>
+  <div class="card">
+    <h2>Send me your brief</h2>
+    <span class="mail" id="mail"></span>
+    <form id="form" novalidate>
+      <label>Name<input id="f-name" name="name" autocomplete="name" required></label>
+      <label>Brand<input id="f-brand" name="brand" autocomplete="organization"></label>
+      <label class="full">Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+      <label class="full">Your brief<textarea id="f-msg" name="message" required></textarea></label>
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+      <button class="pillbtn" type="submit" id="send">Send</button>
+      <p class="status" id="status" role="status"></p>
+    </form>
+  </div>
+</div></section>
+</main>
+
+<footer><p id="fname">Nav Jassy</p><p>Let's put your destination on screen</p><p id="lifelink"></p></footer>
+<dialog id="dlg"><button class="x" id="dlgx" aria-label="Close">✕</button><video id="dlgv" controls playsinline></video></dialog>
+
+<script>
+{
+const DATA = {"site": {"name": "Nav", "full_name": "Nav Jassy", "role": "Travel UGC creator", "subline": "London-based content creator", "location": "London", "email": "navjassyugc@gmail.com", "instagram": "https://www.instagram.com/navvision.ugc/", "tiktok": "https://www.tiktok.com/@navjassy", "web3forms_key": "", "hero_photo": "", "about_photo": "", "about": [], "offers": ["Hotels, spas and boutique stays", "Airbnbs, villas and holiday homes", "Airlines, lounges and eSIMs", "Luggage and travel essentials", "Voiceover and no-voiceover cuts", "Three hooks per video", "Travel photography", "Couples content"], "lifestyle_url": "/"}, "categories": [{"id": "hotels", "name": "Hotels", "intro": "Five-star stays, boutique hotels and spas, filmed like a guest's first impression.", "subs": ["Luxury hotels", "Boutique hotels", "Spa & wellness", "Dining & experiences"], "sub_text": {"Luxury hotels": "Arrivals, room reveals and the details that make a stay feel five-star.", "Boutique hotels": "Design-led small hotels, told through texture, light and slow moments.", "Spa & wellness": "Calm, ASMR-led spa and treatment content.", "Dining & experiences": "Breakfasts, golden-hour dinners and the experiences guests book."}}, {"id": "airbnb", "name": "Airbnb", "intro": "Airbnbs, villas and holiday homes that make people want to book.", "subs": ["Come-inside tours", "Slow stays", "Couples weekends", "Host details"], "sub_text": {"Come-inside tours": "Voiceover tours that sell the space in the first two seconds.", "Slow stays": "Day-in-the-life content: pastries in bed, bubble baths, slow mornings.", "Couples weekends": "Fun, playful couples content filmed in the stay.", "Host details": "Welcome notes, kitchens, views and the little touches guests love."}}, {"id": "travel", "name": "Travel essentials", "intro": "Flights, eSIMs, luggage and the products people pack, shown in use on real trips.", "subs": ["Airlines & lounges", "eSIMs & travel apps", "Luggage & packing", "Travel beauty & tech", "Destinations & tours"], "sub_text": {"Airlines & lounges": "Lounge tours, seat reviews and in-flight routines.", "eSIMs & travel apps": "Real-world tutorials: landing, connecting, booking and paying abroad.", "Luggage & packing": "Unboxings, pack-with-me and carry-on challenges.", "Travel beauty & tech": "Wash bags, minis, adapters and the tech in a real plane bag.", "Destinations & tours": "Boat trips, day tours and the places worth the flight, filmed so you can feel the day."}}], "videos": [{"cat": "hotels", "sub": "Luxury hotels", "product": "Hotel arrival", "style": "Voiceover", "hook": "The moment the door opens is the whole review.", "src": "", "poster": ""}, {"cat": "hotels", "sub": "Luxury hotels", "product": "Suite tour", "style": "No voiceover", "hook": "A 20-second tour of the suite.", "src": "", "poster": ""}, {"cat": "hotels", "sub": "Luxury hotels", "product": "Turndown ritual", "style": "ASMR", "hook": "Lamps on, robe on, bath running.", "src": "", "poster": ""}, {"cat": "hotels", "sub": "Boutique hotels", "product": "Design details", "style": "Voiceover", "hook": "Small hotel, big details.", "src": "", "poster": ""}, {"cat": "hotels", "sub": "Boutique hotels", "product": "Honest review", "style": "Talking to camera", "hook": "Three things I'd book again.", "src": "", "poster": ""}, {"cat": "hotels", "sub": "Spa & wellness", "product": "Spa evening", "style": "ASMR", "hook": "An evening in the spa, no talking needed.", "src": "", "poster": ""}, {"cat": "hotels", "sub": "Dining & experiences", "product": "Breakfast in bed", "style": "No voiceover", "hook": "Room service, the way it should be.", "src": "", "poster": ""}, {"cat": "hotels", "sub": "Dining & experiences", "product": "Dinner with a view", "style": "Voiceover", "hook": "Dinner with a view, golden hour.", "src": "", "poster": ""}, {"cat": "airbnb", "sub": "Come-inside tours", "product": "Airbnb tour", "style": "Voiceover", "hook": "Come inside the prettiest Airbnb I've ever stayed in.", "src": "", "poster": ""}, {"cat": "airbnb", "sub": "Come-inside tours", "product": "Villa reveal", "style": "No voiceover", "hook": "Wait for the view at the end.", "src": "", "poster": ""}, {"cat": "airbnb", "sub": "Slow stays", "product": "Slow morning", "style": "Day in the life", "hook": "Slow morning in an Airbnb: pastries in bed, bubble bath.", "src": "", "poster": ""}, {"cat": "airbnb", "sub": "Couples weekends", "product": "Pillow fight", "style": "Couples", "hook": "He thinks he can win a pillow fight. He cannot.", "src": "", "poster": ""}, {"cat": "airbnb", "sub": "Couples weekends", "product": "Weekend away", "style": "Trending", "hook": "The Airbnb weekend that was nothing but us.", "src": "", "poster": ""}, {"cat": "airbnb", "sub": "Host details", "product": "Host touches", "style": "Voiceover", "hook": "The little touches that made this stay.", "src": "", "poster": ""}, {"cat": "travel", "sub": "Airlines & lounges", "product": "Lounge to seat", "style": "Voiceover", "hook": "Lounge to seat: the full tour.", "src": "", "poster": ""}, {"cat": "travel", "sub": "Airlines & lounges", "product": "In-flight skincare", "style": "Talking to camera", "hook": "My in-flight skincare routine.", "src": "", "poster": ""}, {"cat": "travel", "sub": "eSIMs & travel apps", "product": "eSIM tutorial", "style": "Tutorial", "hook": "Landed. Online before baggage claim.", "src": "", "poster": ""}, {"cat": "travel", "sub": "eSIMs & travel apps", "product": "Roaming fix", "style": "Problem to solution", "hook": "The roaming bill I'll never pay again.", "src": "", "poster": ""}, {"cat": "travel", "sub": "Luggage & packing", "product": "Suitcase unboxing", "style": "Aesthetic unboxing", "hook": "Unboxing the suitcase I'll take everywhere.", "src": "", "poster": ""}, {"cat": "travel", "sub": "Luggage & packing", "product": "Carry-on challenge", "style": "No voiceover", "hook": "7 days, carry-on only.", "src": "", "poster": ""}, {"cat": "travel", "sub": "Travel beauty & tech", "product": "Wash bag", "style": "Voiceover", "hook": "Everything in my travel wash bag.", "src": "", "poster": ""}, {"cat": "travel", "sub": "Travel beauty & tech", "product": "Plane bag tech", "style": "Talking to camera", "hook": "The tech in my plane bag.", "src": "", "poster": ""}, {"cat": "hotels", "sub": "Luxury hotels", "product": "Hilton London Metropole", "style": "No voiceover, full stay", "hook": "Check in with me at the Hilton London Metropole.", "src": "videos/hilton-metropole.mp4", "poster": "videos/hilton-metropole.jpg"}, {"cat": "hotels", "sub": "Luxury hotels", "product": "Cardiff Marriott", "style": "No voiceover, stay + city", "hook": "A weekend at the Cardiff Marriott, right in the city centre.", "src": "videos/cardiff-marriott.mp4", "poster": "videos/cardiff-marriott.jpg"}, {"cat": "hotels", "sub": "Luxury hotels", "product": "Grand Iberostar, Jamaica", "style": "No voiceover, resort tour", "hook": "Grand Iberostar, Jamaica: palms, pools and golden hour.", "src": "videos/grand-iberostar-jamaica.mp4", "poster": "videos/grand-iberostar-jamaica.jpg"}, {"cat": "airbnb", "sub": "Come-inside tours", "product": "Airbnb app", "style": "Voiceover, app walkthrough", "hook": "I'm not in the mood to sugar coat: if you're travelling without Airbnb, we need to talk.", "src": "videos/airbnb-around-the-world.mp4", "poster": "videos/airbnb-around-the-world.jpg", "shape": "wide"}, {"cat": "airbnb", "sub": "Slow stays", "product": "Airbnb staycation", "style": "Voiceover", "hook": "Forget a standard hotel, this is what a staycation reset actually looks like in an Airbnb.", "src": "videos/airbnb-staycation-voiceover.mp4", "poster": "videos/airbnb-staycation-voiceover.jpg"}, {"cat": "airbnb", "sub": "Come-inside tours", "product": "Airbnb apartment", "style": "No voiceover, room tour", "hook": "Come inside: marble bathroom, herringbone floors, dark kitchen.", "src": "videos/airbnb-london-tour.mp4", "poster": "videos/airbnb-london-tour.jpg"}, {"cat": "airbnb", "sub": "Come-inside tours", "product": "Alicante Airbnb", "style": "No voiceover, room tour", "hook": "The cosiest little Airbnb in Alicante.", "src": "videos/alicante-airbnb.mp4", "poster": "videos/alicante-airbnb.jpg"}, {"cat": "airbnb", "sub": "Host details", "product": "Alicante Airbnb", "style": "No voiceover, details", "hook": "📍 Alicante, Spain: the little touches that make this stay.", "src": "videos/alicante-airbnb-details.mp4", "poster": "videos/alicante-airbnb-details.jpg"}, {"cat": "travel", "sub": "Destinations & tours", "product": "Himara Sea Escapes boat tour", "style": "No voiceover, full tour", "hook": "Himara Sea Escapes: hidden caves and the bluest water in Albania.", "src": "videos/himara-sea-escapes.mp4", "poster": "videos/himara-sea-escapes.jpg"}, {"cat": "travel", "sub": "Destinations & tours", "product": "Himara Sea Escapes boat tour", "style": "No voiceover, short cut", "hook": "18 seconds on the clearest water in Albania.", "src": "videos/himara-sea-escapes-short.mp4", "poster": "videos/himara-sea-escapes-short.jpg"}, {"cat": "travel", "sub": "Destinations & tours", "product": "Stoney Vibez Tours, Jamaica", "style": "Voiceover", "hook": "If you're going to Jamaica, you're going to want to listen up.", "src": "videos/stoney-vibez-voiceover.mp4", "poster": "videos/stoney-vibez-voiceover.jpg"}, {"cat": "travel", "sub": "Destinations & tours", "product": "Stoney Vibez Tours, Jamaica", "style": "No voiceover, music cut", "hook": "A day with Stoney Vibez Tours: the original Blue Hole.", "src": "videos/stoney-vibez.mp4", "poster": "videos/stoney-vibez.jpg"}, {"cat": "travel", "sub": "Destinations & tours", "product": "Sintra, Portugal", "style": "No voiceover, cinematic", "hook": "Castles in the clouds: a day in Sintra.", "src": "videos/sintra.mp4", "poster": "videos/sintra.jpg"}, {"cat": "travel", "sub": "Destinations & tours", "product": "Golf Land, Faro", "style": "No voiceover, night out", "hook": "Crazy golf after dark in Faro.", "src": "videos/faro-golfland.mp4", "poster": "videos/faro-golfland.jpg"}, {"cat": "travel", "sub": "Destinations & tours", "product": "Global Village, Dubai", "style": "No voiceover, quick cut", "hook": "Global Village, Dubai: the whole world in one night.", "src": "videos/global-village-dubai.mp4", "poster": "videos/global-village-dubai.jpg"}], "photos": [{"cat": "hotels", "title": "Suite in morning light", "src": ""}, {"cat": "hotels", "title": "Bathroom details", "src": ""}, {"cat": "hotels", "title": "Breakfast tray", "src": ""}, {"cat": "hotels", "title": "Pool still life", "src": ""}, {"cat": "airbnb", "title": "Living room", "src": ""}, {"cat": "airbnb", "title": "Bed in window light", "src": ""}, {"cat": "airbnb", "title": "Dinner table", "src": ""}, {"cat": "airbnb", "title": "Doorway", "src": ""}, {"cat": "travel", "title": "Window seat", "src": ""}, {"cat": "travel", "title": "Passport and boarding pass", "src": ""}, {"cat": "travel", "title": "Open suitcase flat lay", "src": ""}, {"cat": "travel", "title": "Minis on marble", "src": ""}]};
+const S = DATA.site, G = DATA.categories, V = DATA.videos, P = DATA.photos;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+
+/* home */
+const photo = src => src ? `<img src="${esc(src)}" alt="${esc(S.full_name||S.name)}">` : '<span class="slot">Your photo here</span>';
+$('heroPhoto').innerHTML = photo(S.hero_photo); $('roundPhoto').innerHTML = photo(S.about_photo);
+$('logo').textContent = S.full_name || S.name; $('fname').textContent = S.full_name || S.name;
+$('offers').innerHTML = (S.offers||[]).map(o => `<li>${esc(o)}</li>`).join('');
+if (S.lifestyle_url) $('lifelink').innerHTML = `<a href="${esc(S.lifestyle_url)}">Beauty and lifestyle portfolio</a>`;
+$('heroName').textContent = S.full_name || S.name;
+$('heroRole').textContent = S.role || 'Travel UGC creator';
+$('heroSub').textContent = S.subline || '';
+$('hiii').textContent = "Hiii, I'm " + S.name;
+$('where').textContent = 'Based in ' + S.location;
+$('aboutText').innerHTML = (S.about||[]).length ? S.about.map(t => `<p>${esc(t)}</p>`).join('') : '<div class="blank">Your description goes here</div>';
+const ICON = {Instagram:'<rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.1"/>',TikTok:'<path d="M16.6 3c.3 2.4 1.7 3.9 4 4v2.8a7 7 0 0 1-4-1.3v5.9c0 3.8-3.3 6.4-7 5.4-3.6-1-4.8-5.6-2.3-8.3 1.4-1.5 3.3-2 5.3-1.7v3c-.9-.3-2-.3-2.8.3-1.2.9-1.1 2.9.3 3.6 1.4.7 3.3 0 3.4-2V3h3.1z"/>'};
+$('icons').innerHTML = [['Instagram',S.instagram],['TikTok',S.tiktok]].map(([n,u]) => `<a href="${esc(u||'#home')}" aria-label="${n}"><svg viewBox="0 0 24 24">${ICON[n]}</svg></a>`).join('');
+const em = S.email || 'youremail@example.com';
+$('heroMail').href = 'mailto:' + em; $('heroMail').innerHTML = 'EMAIL ME:<br>' + esc(em.toUpperCase()); $('mail').textContent = em;
+
+/* portfolio */
+let group = G[0].id;
+$('niches').innerHTML = G.map(g => `<button class="niche" data-g="${g.id}">${esc(g.name)}</button>`).join('');
+function card(v, i){
+  const media = v.src
+    ? `<button class="vid" data-i="${i}" aria-label="Play ${esc(v.product)}">${v.poster?`<img src="${esc(v.poster)}" alt="" loading="lazy">`:`<video src="${esc(v.src)}" muted playsinline preload="metadata"></video>`}<span class="play"></span></button>`
+    : `<div class="vid"><span class="ini">${esc(v.product[0])}</span><span class="soon">Coming soon</span></div>`;
+  return `<div class="item${v.shape==='wide'?' wide':''}">${media}<div class="cap"><b>${esc(v.product)}</b><span class="tag">${esc(v.style)}</span>${v.hook?`<p class="hook">“${esc(v.hook)}”</p>`:''}</div></div>`;
+}
+function renderPortfolio(){
+  for (const b of $('niches').querySelectorAll('.niche')) b.setAttribute('aria-pressed', b.dataset.g === group);
+  const g = G.find(x => x.id === group);
+  $('catintro').textContent = g.intro || '';
+  const vids = V.map((v,i) => [v,i]).filter(([v]) => v.cat === g.id);
+  const subs = g.subs.filter(s => vids.some(([v]) => v.sub === s));
+  subs.sort((a,b) => vids.some(([v]) => v.sub===b && v.src) - vids.some(([v]) => v.sub===a && v.src));
+  $('rows').innerHTML = subs.length ? subs.map((s,k) => `<div class="row"><div class="rowhead"><div><span class="num">${String(k+1).padStart(2,"0")}</span><h2>Examples: <span>${esc(s)}</span></h2>${g.sub_text?.[s]?`<p class="desc">${esc(g.sub_text[s])}</p>`:''}</div><div class="arrows"><button data-r="${k}" data-d="-1" aria-label="Previous videos">‹</button><button data-r="${k}" data-d="1" aria-label="Next videos">›</button></div></div><div class="rail" id="rail${k}">${vids.filter(([v]) => v.sub===s).sort((a,b)=>!!b[0].src-!!a[0].src).map(([v,i]) => card(v,i)).join('')}</div></div>`).join('')
+    : '<p>Videos for this category are coming soon.</p>';
+  requestAnimationFrame(() => { for (const r of document.querySelectorAll('.rail')) { const ar = r.previousElementSibling.querySelector('.arrows'); if (ar) ar.style.visibility = r.scrollWidth > r.clientWidth + 4 ? '' : 'hidden'; } });
+}
+$('rows').addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (!b) return; const r = $('rail' + b.dataset.r); r.scrollBy({left: +b.dataset.d * r.clientWidth * .8, behavior: 'smooth'}); });
+$('niches').addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (b) { location.hash = b.dataset.g; } });
+
+/* photos */
+$('prows').innerHTML = G.map(g => [g, P.filter(p => p.cat === g.id)]).filter(([,ps]) => ps.length).sort((a,b) => b[1].some(p=>p.src) - a[1].some(p=>p.src)).map(([g,ps]) => `<div class="row"><div class="rowhead"><h2>Examples: <span>${esc(g.name)}</span></h2></div><div class="pgrid">${ps.map(p => `<figure>${p.src?`<img src="${esc(p.src)}" alt="${esc(p.title)}" loading="lazy">`:`<figcaption>${esc(p.title)} · coming soon</figcaption>`}</figure>`).join('')}</div></div>`).join('');
+
+/* routing: #home #portfolio #photos #contact, or a niche id */
+function route(){
+  let h = location.hash.slice(1) || 'home', view = h;
+  if (G.some(g => g.id === h)) { group = h; view = 'portfolio'; }
+  if (!['home','portfolio','photos','contact'].includes(view)) view = 'home';
+  for (const s of document.querySelectorAll('.view')) s.hidden = s.id !== 'v-' + view;
+  for (const a of document.querySelectorAll('.top a')) { if (a.dataset.v === view) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); }
+  if (view === 'portfolio') renderPortfolio();
+  window.scrollTo(0, 0);
+}
+addEventListener('hashchange', route); route();
+
+/* video player */
+const dlg = $('dlg'), dv = $('dlgv');
+$('rows').addEventListener('click', e => {
+  const b = e.target.closest('button.vid'); if (!b) return;
+  dv.src = V[+b.dataset.i].src; dlg.classList.toggle('wide', V[+b.dataset.i].shape==='wide'); try { dlg.showModal(); dv.play().catch(()=>{}); } catch(err) {}
+});
+const close = () => { dv.pause(); dlg.close(); };
+$('dlgx').addEventListener('click', close);
+dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
+dlg.addEventListener('close', () => dv.pause());
+
+/* contact form */
+const form = $('form'), st = $('status'), btn = $('send');
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!form.checkValidity()) { st.textContent = 'Please add your name, email and brief.'; return; }
+  if (!S.web3forms_key) { st.textContent = 'Preview only: nothing was sent. Once the form key is added, this goes to my inbox.'; return; }
+  const fd = new FormData(form);
+  fd.append('access_key', S.web3forms_key);
+  fd.append('subject', 'New UGC brief from ' + (fd.get('brand') || fd.get('name')));
+  btn.disabled = true; st.textContent = 'Sending...';
+  try {
+    const j = await (await fetch('https://api.web3forms.com/submit', {method:'POST', body:fd})).json();
+    if (!j.success) throw 0;
+    st.textContent = 'Thank you, your brief is in. I\'ll reply soon.'; form.reset();
+  } catch(err) { st.textContent = 'That didn\'t send.' + (S.email ? ' Please email ' + S.email + '.' : ' Please try again.'); }
+  btn.disabled = false;
+});
+}
+</script>
+</body>
+</html>

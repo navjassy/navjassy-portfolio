@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nav Jassy · UGC portfolio</title>
+<meta name="claude:search" content="A playful UGC creator portfolio in pale pink with a sage scrolling ticker, floating drawn stickers (a London bus, espresso martini, skincare bottle, lipstick, hot chocolate, candle, croissant, perfume) around a centred photo and script name. Separate pages for home, video portfolio, photos, about and contact: visitors swipe a video carousel filtered by niche pills, browse a photo carousel, read an about page with fun-fact cards and send a brief through a contact form. Like a creator media kit or link-in-bio page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fdf0f3;--pink:#f6d3de;--pinkbtn:#eba9bf;--rose:#b84f74;--ink:#4a2b36;--soft:#8c6672;--sage:#d6e0cc;--white:#fff;
+--script:"Playfair Display",Didot,Georgia,serif;--sans:Quicksand,"Avenir Next",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+.page[hidden]{display:none}
+.nav a[aria-current=page]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+main{min-height:70vh}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 var(--sans);overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(4vw,16px)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 24px;border-radius:999px;border:0;background:var(--pinkbtn);color:var(--ink);font-weight:600;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--rose);color:#fff}
+.tag{display:inline-block;background:var(--pink);color:var(--rose);font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px}
+h2.s{font:italic 500 clamp(44px,6vw,68px)/1.1 var(--script);color:var(--rose);margin-top:6px}
+
+/* ticker */
+.ticker{background:var(--sage);overflow:hidden;white-space:nowrap;font-size:14px;font-weight:600;letter-spacing:.06em;padding:9px 0}
+.ticker div{display:inline-flex;gap:56px;padding-right:56px;animation:tick 30s linear infinite}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* floating nav */
+.nav{position:sticky;top:10px;z-index:30;margin:12px auto 0;width:min(92vw,720px);display:flex;align-items:center;gap:6px;padding:6px 6px 6px 18px;border-radius:999px;background:rgba(255,255,255,.75);backdrop-filter:blur(10px);box-shadow:0 8px 24px -14px rgba(74,43,54,.4)}
+.nav .logo{font:italic 500 30px/1 var(--script);color:var(--rose);text-decoration:none;margin-right:auto}
+.nav a.l{min-height:40px;display:flex;align-items:center;padding:0 12px;text-decoration:none;font-size:15px;font-weight:700;color:var(--ink)}
+.nav .btn.c{background:var(--rose);color:#fff;font-weight:700}.nav .btn.c:hover{background:var(--ink)}
+.nav a.l:hover{color:var(--rose)}
+.nav .btn{min-height:40px;padding:0 16px;font-size:14px}
+@media(max-width:560px){.nav{width:calc(100vw - 20px);padding-left:12px;gap:2px}.nav .logo{font-size:24px}.nav a.l{padding:0 6px;font-size:13px}.nav .btn{padding:0 12px;font-size:13px}}
+@media(max-width:430px){.nav a.l.a{display:none}}
+@media(max-width:350px){.nav a.l{display:none}}
+
+/* hero with stickers */
+.hero{position:relative;text-align:center;padding:clamp(36px,6vw,72px) 16px clamp(48px,7vw,90px);overflow:hidden}
+.hero .hi{font-size:17px;color:var(--soft)}
+.hero h1{font:italic 500 clamp(52px,8.5vw,104px)/1.08 var(--script);letter-spacing:-.01em;color:var(--rose);margin-bottom:6px}
+.hero .role{font-weight:700;font-size:clamp(18px,2vw,22px);letter-spacing:.04em}
+.hero .sub{color:var(--soft);margin-top:2px}
+.photo{width:min(300px,70vw);aspect-ratio:4/5;margin:26px auto 22px;border-radius:26px;overflow:hidden;background:rgba(255,255,255,.6);box-shadow:0 26px 50px -26px rgba(184,79,116,.55);position:relative;z-index:2}
+.photo img{width:100%;height:100%;object-fit:cover}
+.slot{width:100%;height:100%;display:grid;place-items:center;border:2px dashed rgba(184,79,116,.4);border-radius:26px;color:var(--soft);font-size:14px}
+.links{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap}
+.links a.i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--white);color:var(--rose)}
+.links svg{width:20px;height:20px;fill:currentColor}
+.links a.m{font-weight:600;color:var(--rose)}
+.stk{position:absolute;z-index:1;width:clamp(34px,4.2vw,56px);animation:bob var(--d,7s) ease-in-out infinite alternate;pointer-events:none}
+.stk svg{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 8px rgba(184,79,116,.15))}
+@keyframes bob{from{transform:translateY(-6px) rotate(var(--r1,-6deg))}to{transform:translateY(6px) rotate(var(--r2,6deg))}}
+@media(max-width:700px){.stk{width:32px}.stk.hide-s{display:none}}
+@media(prefers-reduced-motion:reduce){.stk,.ticker div{animation:none}html{scroll-behavior:auto}}
+
+/* videos */
+.sec{padding-block:clamp(48px,7vw,96px)}
+.pinkband{background:var(--pink)}
+.center{text-align:center}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
+.pill{min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--rose);background:none;color:var(--rose);font-weight:600;font-size:14px;cursor:pointer}
+.pill[aria-pressed=true]{background:var(--rose);color:#fff}
+.carousel{position:relative;margin-top:26px}
+.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px max(4vw,16px) 18px;scrollbar-width:none}
+.track>*{flex:none;scroll-snap-align:center}
+.v{all:unset;display:block;box-sizing:border-box;width:clamp(170px,22vw,240px);aspect-ratio:9/16;border-radius:20px;overflow:hidden;position:relative;background:#f1c6d4;cursor:pointer;box-shadow:0 18px 34px -22px rgba(74,43,54,.5);transition:transform .25s}
+.v:hover{transform:translateY(-4px) rotate(-1deg)}
+.v img,.v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.v .play{position:absolute;right:12px;bottom:12px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center}
+.v .play::after{content:"";border-left:12px solid var(--rose);border-block:8px solid transparent;margin-left:3px}
+.v .soon{position:absolute;inset:auto 12px 14px;text-align:center;font-size:13px;font-weight:600;color:var(--rose)}
+.v .ico{position:absolute;inset:0;display:grid;place-items:center;font:italic 500 72px var(--script);color:rgba(184,79,116,.35)}
+.arrows{display:flex;justify-content:center;gap:10px;margin-top:6px}
+.arrow{width:44px;height:44px;border-radius:50%;border:0;background:var(--pinkbtn);color:var(--ink);cursor:pointer;font-size:18px}
+.arrow:hover{background:var(--rose);color:#fff}
+
+.vrow{margin-top:clamp(28px,4vw,44px);text-align:left}
+.vrow .head{display:flex;align-items:end;justify-content:space-between;gap:12px;max-width:1180px;margin:0 auto;padding-inline:max(4vw,16px)}
+.vrow h3{font:italic 500 clamp(32px,4vw,44px)/1.1 var(--script);color:var(--rose)}
+.vrow h3 small{font:600 13px var(--sans);color:var(--soft);margin-left:8px;white-space:nowrap}
+.vrow .arrows{margin:0;flex:none}
+.vrow .track{margin-top:8px}
+.vc{flex:none;width:clamp(150px,20vw,220px);scroll-snap-align:start}
+.vc .v{width:100%}
+.vc b{display:block;margin-top:10px;font-weight:700;font-size:15px;line-height:1.3}
+.vc span.st{display:block;color:var(--soft);font-size:13px;margin-top:2px}
+.vc q{display:block;font-size:13px;color:var(--ink);margin-top:6px;quotes:"\201C" "\201D";font-style:italic}
+@media(max-width:560px){.vc{width:44vw}.vrow .arrows{display:none}}
+.lux{background:#fffdfb;border-block:1px solid #efe2d6}
+.lux .tag{background:none;color:#a8863d;font-weight:700;font-size:13px;padding:0}
+.lux h2.s{color:#1f1416;font-weight:500}
+.lux h2.s::after{content:"";display:block;width:64px;height:1px;background:#c9a24c;margin:18px auto 0}
+.lux .pill{border:1px solid #d9c9bd;color:#1f1416;font-weight:600;background:#fff}
+.lux .pill:hover{border-color:#1f1416}
+.lux .pill[aria-pressed=true]{background:#1f1416;border-color:#1f1416;color:#fff}
+.lux .vrow h3{color:#1f1416}
+.lux .vrow h3 small{color:#a8863d}
+.lux .v{background:#f7ece8;box-shadow:0 22px 40px -28px rgba(31,20,22,.45);border-radius:16px}
+.lux .v .soon{color:#8c6672}
+.lux .v .ico{color:rgba(168,134,61,.35)}
+.lux .v .play::after{border-left-color:#1f1416}
+.lux .vc b{color:#1f1416}
+.lux .vc span.st{color:#a8863d;font-weight:700}
+.lux .vc q{color:#5e4a50}
+.lux .arrow{background:#fff;border:1px solid #d9c9bd;color:#1f1416}
+.lux .arrow:hover{background:#1f1416;color:#fff}
+/* photos */
+.ph{width:clamp(200px,26vw,300px);aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:#f1c6d4;position:relative}
+.ph:nth-child(even){margin-top:30px}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph span{position:absolute;inset:auto 12px 12px;text-align:center;font-size:13px;font-weight:600;color:var(--rose)}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.blank{margin-top:18px;min-height:160px;border:2px dashed rgba(184,79,116,.35);border-radius:18px;display:grid;place-items:center;color:var(--soft);font-size:14px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fact{background:var(--white);border-radius:20px;padding:20px;box-shadow:0 14px 30px -22px rgba(74,43,54,.4)}
+.fact:nth-child(2),.fact:nth-child(3){background:var(--pink)}
+.fact small{display:block;color:var(--soft);font-size:13px}
+.fact b{display:block;font:italic 500 clamp(22px,6vw,30px)/1.15 var(--script);color:var(--rose);margin-top:2px}
+@media(max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.fact{padding:14px}.hero h1{font-size:48px}}
+
+/* contact */
+.contact .card{max-width:760px;margin:0 auto;background:var(--white);border-radius:28px;padding:clamp(24px,5vw,48px);box-shadow:0 26px 50px -34px rgba(74,43,54,.5)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px;text-align:left}
+label{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--soft)}
+label.full{grid-column:1/-1}
+input,textarea{font-size:16px;min-height:48px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--pink);background:var(--bg)}
+input:focus,textarea:focus{border-color:var(--rose);outline:none}
+textarea{min-height:120px;resize:vertical}
+form .btn{justify-self:center;grid-column:1/-1}
+.status{grid-column:1/-1;text-align:center;min-height:1.4em}
+@media(max-width:460px){form{grid-template-columns:minmax(0,1fr)}}
+
+footer{text-align:center;padding:28px 16px 40px;color:var(--soft);font-size:14px}
+footer p:first-child{font:italic 500 34px var(--script);color:var(--rose)}
+dialog{border:0;padding:0;background:transparent;width:min(92vw,400px)}
+dialog::backdrop{background:rgba(74,43,54,.85)}
+dialog video{width:100%;aspect-ratio:9/16;background:#000;border-radius:20px}
+dialog .x{position:absolute;top:-54px;right:0;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--rose);cursor:pointer;font-size:18px}
+</style>
+</head>
+<body>
+<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+<nav class="nav" aria-label="Sections">
+  <a class="logo" href="#home">Nav</a>
+  <a class="l" href="#videos">UGC portfolio</a><a class="l" href="#photos">UGC photos</a><a class="l" href="travel/">Travel portfolio</a><a class="l a" href="#about">About</a>
+  <a class="btn c" href="#contact">Contact</a>
+</nav>
+
+<main id="top">
+<section class="hero page" id="home">
+  <div id="stickers"></div>
+  <p class="hi">Hi, I'm</p>
+  <h1 id="name">Nav Jassy</h1>
+  <p class="role">UGC creator</p>
+  <p class="sub" id="sub">London-based content creator</p>
+  <div class="photo" id="photo"></div>
+  <a class="btn" href="#contact">Let's work together ✈</a>
+  <div class="links" id="links"></div>
+</section>
+
+<section class="sec center lux page" id="videos">
+  <span class="tag">UGC portfolio</span>
+  <h2 class="s">The work</h2>
+  <div class="pills wrap" id="pills"></div>
+  <div id="vrows"></div>
+</section>
+
+<section class="sec page" id="photos">
+  <div class="wrap"><span class="tag">Gallery</span><h2 class="s">Photos</h2></div>
+  <div class="carousel"><div class="track" id="ptrack" tabindex="0" aria-label="Photos"></div></div>
+  <div class="arrows"><button class="arrow" id="pprev" aria-label="Previous">‹</button><button class="arrow" id="pnext" aria-label="Next">›</button></div>
+</section>
+
+<section class="sec pinkband about page" id="about"><div class="wrap">
+  <div><span class="tag">About me</span><h2 class="s" id="hiii">Nice to meet you</h2><div id="aboutText"></div></div>
+  <div><p style="margin-bottom:12px;color:var(--soft)">This is a bit about me</p><div class="facts" id="facts"></div></div>
+</div></section>
+
+<section class="sec contact center page" id="contact"><div class="wrap"><div class="card">
+  <span class="tag">Get started</span>
+  <h2 class="s">Let's work together</h2>
+  <p style="color:var(--soft)">Email me at <a id="mail"></a> or send your brief below.</p>
+  <form id="form" novalidate>
+    <label>Name<input id="f-name" name="name" autocomplete="name" required></label>
+    <label>Brand<input id="f-brand" name="brand" autocomplete="organization"></label>
+    <label class="full">Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+    <label class="full">Your brief<textarea id="f-msg" name="message" required></textarea></label>
+    <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+    <button class="btn" type="submit" id="send">Send my brief ✈</button>
+    <p class="status" id="status" role="status"></p>
+  </form>
+</div></div></section>
+</main>
+<footer><p id="fname">Nav Jassy</p><p>London-based UGC creator</p></footer>
+<dialog id="dlg"><button class="x" id="dlgx" aria-label="Close">✕</button><video id="dlgv" controls playsinline></video></dialog>
+
+<script>
+{
+const DATA = {"site": {"name": "Nav", "handle": "navjassy", "tagline": "Beauty, skincare and lifestyle UGC", "location": "London", "email": "navjassyugc@gmail.com", "instagram": "https://www.instagram.com/navvision.ugc/", "tiktok": "https://www.tiktok.com/@navjassy", "web3forms_key": "", "portrait": "", "facts": [["Based", "UK"], ["Creates", "Video + photo"], ["Every brief", "Voiceover + no-voiceover cut"], ["On camera", "Solo and couples"]], "about": [], "offers": ["UGC video ads", "Voiceovers", "Product photography", "Hooks and scripts", "Couples content", "Raw footage"], "why": ["Two edits per brief: a voiceover cut and a no-voiceover cut", "Three hook options written for every concept", "Video and UGC photography from one shoot", "Couples content available"], "full_name": "Nav Jassy", "role": "UGC creator", "subline": "London-based content creator", "hero_photo": ""}, "categories": [{"id": "beauty", "name": "Beauty", "subs": ["Fragrance", "Makeup", "Unboxings", "GRWM", "Personal care"]}, {"id": "skincare", "name": "Skincare", "subs": ["Routines", "Texture and ASMR", "Problem to solution", "Masks and treatments"]}, {"id": "hair", "name": "Hair", "subs": ["Styling tutorials", "Haircare routines", "Before and after"]}, {"id": "food", "name": "Food and lifestyle", "subs": ["Recipes and drinks", "Home and cleaning", "Date night", "Seasonal", "Restaurants and cafés", "Days and nights out", "Hosting and home", "Pets"]}, {"id": "tech", "name": "Product and tech", "subs": ["Gadget demos", "Apps and AI", "Comparisons"]}, {"id": "fitness", "name": "Fitness", "subs": ["Gym days", "Recovery", "Supplements"]}, {"id": "wellness", "name": "Wellness", "subs": ["Evening rituals", "Gut health", "Sleep"]}, {"id": "fashion", "name": "Fashion", "subs": ["Try-on hauls", "Loungewear", "Activewear", "Outfits and transitions"]}, {"id": "travel", "name": "Travel", "subs": ["Airbnb stays", "Travel highlights"]}], "videos": [{"cat": "beauty", "sub": "Fragrance", "product": "Perfume", "style": "Aesthetic unboxing", "hook": "Unboxing a perfume that smells like a hotel lobby.", "src": "", "poster": ""}, {"cat": "beauty", "sub": "Fragrance", "product": "Perfume", "style": "Talking to camera", "hook": "Everyone's thinking it: this smells like a £150 perfume.", "src": "", "poster": ""}, {"cat": "skincare", "sub": "Routines", "product": "Dove soap and body wash", "style": "Tutorial", "hook": "My 5-minute shower routine for soft skin.", "src": "", "poster": ""}, {"cat": "skincare", "sub": "Texture and ASMR", "product": "Dove trio", "style": "ASMR", "hook": "Satisfying texture check: three Dove products.", "src": "", "poster": ""}, {"cat": "skincare", "sub": "Problem to solution", "product": "Dove scrub and body wash", "style": "Problem to solution", "hook": "Dry, bumpy arms? Try this before anything else.", "src": "", "poster": ""}, {"cat": "skincare", "sub": "Problem to solution", "product": "Medicube pore pads", "style": "Problem to solution", "hook": "If you struggle with visible pores, this is for you.", "src": "", "poster": ""}, {"cat": "skincare", "sub": "Texture and ASMR", "product": "Medicube pore pads", "style": "Aesthetic unboxing", "hook": "Pore pads, up close.", "src": "", "poster": ""}, {"cat": "skincare", "sub": "Masks and treatments", "product": "Face masks", "style": "Brand awareness", "hook": "Sunday reset: face mask, croissant, journal.", "src": "", "poster": ""}, {"cat": "skincare", "sub": "Masks and treatments", "product": "Medicube face mask", "style": "Couples demo", "hook": "Sheet mask or clear mask? We're finding out.", "src": "", "poster": ""}, {"cat": "hair", "sub": "Styling tutorials", "product": "Aussie hair refresh", "style": "Tutorial", "hook": "Two sprays, one scrunch: frizzy to defined in 30 seconds.", "src": "", "poster": ""}, {"cat": "hair", "sub": "Before and after", "product": "Aussie hair refresh", "style": "Problem to solution", "hook": "'It needs definition...' Urgh, you're not wrong.", "src": "", "poster": ""}, {"cat": "food", "sub": "Recipes and drinks", "product": "M&S hot chocolate", "style": "ASMR", "hook": "Hot chocolate, the way it should be made.", "src": "", "poster": ""}, {"cat": "food", "sub": "Recipes and drinks", "product": "Trip energy drink", "style": "Tutorial", "hook": "3 mocktails, 1 can, 60 seconds.", "src": "", "poster": ""}, {"cat": "food", "sub": "Recipes and drinks", "product": "Buldak, 3 flavours", "style": "Trending", "hook": "I bet you can't guess which Buldak flavour this is.", "src": "", "poster": ""}, {"cat": "food", "sub": "Home and cleaning", "product": "Washing up liquid", "style": "ASMR", "hook": "Satisfying sink reset: dinner mess to candlelit calm.", "src": "", "poster": ""}, {"cat": "food", "sub": "Home and cleaning", "product": "Washing up liquid", "style": "Problem to solution", "hook": "Burnt-on pan. One squeeze. Watch this.", "src": "", "poster": ""}, {"cat": "food", "sub": "Home and cleaning", "product": "Laundry sheets", "style": "Aesthetic unboxing", "hook": "Laundry sheets: gimmick or genuinely better?", "src": "", "poster": ""}, {"cat": "food", "sub": "Home and cleaning", "product": "Eco detergent", "style": "Tutorial", "hook": "Smell test: my jumper before and after one eco pod.", "src": "", "poster": ""}, {"cat": "food", "sub": "Home and cleaning", "product": "Roja candles", "style": "Brand awareness", "hook": "How to make a Friday night feel like a hotel suite.", "src": "", "poster": ""}, {"cat": "food", "sub": "Date night", "product": "M&S", "style": "Trending", "hook": "Paint and sip date night at home for under £30.", "src": "", "poster": ""}, {"cat": "food", "sub": "Date night", "product": "Uber Eats / Deliveroo", "style": "Storytelling", "hook": "It's 8pm, we're exhausted, and I still want a date night.", "src": "", "poster": ""}, {"cat": "food", "sub": "Date night", "product": "Supermarket date night", "style": "Storytelling", "hook": "£30. One supermarket. Can we make a date night?", "src": "", "poster": ""}, {"cat": "food", "sub": "Seasonal", "product": "Espresso martini cans", "style": "Brand awareness", "hook": "Christmas drinks, 30 seconds, zero effort.", "src": "", "poster": ""}, {"cat": "food", "sub": "Seasonal", "product": "Aldi deluxe range", "style": "Brand awareness", "hook": "A Christmas dinner that cost less than a takeaway.", "src": "", "poster": ""}, {"cat": "tech", "sub": "Gadget demos", "product": "Therabody smart goggles", "style": "Brand awareness", "hook": "Closing the laptop at 6, and my wind-down starts here.", "src": "", "poster": ""}, {"cat": "tech", "sub": "Comparisons", "product": "Therabody heat belt", "style": "Comparison", "hook": "Hot water bottle vs this, and I can't go back.", "src": "", "poster": ""}, {"cat": "tech", "sub": "Comparisons", "product": "DJI Mic", "style": "Comparison", "hook": "Same room, same voice, two mics. Listen.", "src": "", "poster": ""}, {"cat": "tech", "sub": "Comparisons", "product": "Massage gun vs foam roller", "style": "Comparison", "hook": "Massage gun or foam roller? Let's settle this.", "src": "", "poster": ""}, {"cat": "tech", "sub": "Apps and AI", "product": "Gemini", "style": "Talking to camera", "hook": "We asked AI to plan our year. It called us out.", "src": "", "poster": ""}, {"cat": "tech", "sub": "Apps and AI", "product": "Canva", "style": "Problem to solution", "hook": "Editing on your phone is painful until you do this.", "src": "", "poster": ""}, {"cat": "tech", "sub": "Apps and AI", "product": "Howbout", "style": "Problem to solution", "hook": "Group-chat plans never happen, so I fixed it.", "src": "", "poster": ""}, {"cat": "tech", "sub": "Apps and AI", "product": "Instax + AI menu", "style": "Tutorial", "hook": "I designed this whole dinner menu with AI in 10 minutes.", "src": "", "poster": ""}, {"cat": "fitness", "sub": "Recovery", "product": "Therabody kit", "style": "Couples demo", "hook": "I made my partner test all three. His reaction says it all.", "src": "", "poster": ""}, {"cat": "fitness", "sub": "Recovery", "product": "Therabody foam roller", "style": "Tutorial", "hook": "3 minutes on a foam roller after work. That's it.", "src": "", "poster": ""}, {"cat": "fitness", "sub": "Recovery", "product": "Therabody massage gun", "style": "Problem to solution", "hook": "Back from the gym and I can't sit down. Here's what I do.", "src": "", "poster": ""}, {"cat": "fitness", "sub": "Supplements", "product": "Zookie creatine", "style": "Tutorial", "hook": "How I make my creatine drink so it actually tastes good.", "src": "", "poster": ""}, {"cat": "fitness", "sub": "Gym days", "product": "Freesoul electrolytes", "style": "GRWM / DITL", "hook": "What I drink before the gym so I don't crash at rep 8.", "src": "", "poster": ""}, {"cat": "fitness", "sub": "Gym days", "product": "Zookie creatine", "style": "GRWM / DITL", "hook": "Rainy day in my life, powered by creatine.", "src": "", "poster": ""}, {"cat": "wellness", "sub": "Evening rituals", "product": "Freesoul magnesium", "style": "Brand awareness", "hook": "My 10pm wind-down, and the one tablet in it.", "src": "", "poster": ""}, {"cat": "wellness", "sub": "Evening rituals", "product": "BetterYou Magnesium Max", "style": "Brand awareness", "hook": "POV: your evening ritual, upgraded.", "src": "", "poster": ""}, {"cat": "wellness", "sub": "Sleep", "product": "BetterYou Magnesium Max", "style": "Testimonial", "hook": "Things I wish I'd known about sleep.", "src": "", "poster": ""}, {"cat": "wellness", "sub": "Gut health", "product": "Borough bone broth", "style": "ASMR", "hook": "Nobody told me bloating had a 20-second fix.", "src": "", "poster": ""}, {"cat": "wellness", "sub": "Gut health", "product": "Raw coconut drink", "style": "Myth-bust", "hook": "Coconut water: hydration hack or hype?", "src": "", "poster": ""}, {"cat": "wellness", "sub": "Gut health", "product": "Freesoul cookies", "style": "Tutorial", "hook": "Protein cookies that actually taste like cookies.", "src": "", "poster": ""}, {"cat": "fashion", "sub": "Loungewear", "product": "Pyjama sets", "style": "Aesthetic unboxing", "hook": "3 pyjama sets, 1 mirror. Which one wins?", "src": "", "poster": ""}, {"cat": "fashion", "sub": "Activewear", "product": "Gymshark", "style": "GRWM / DITL", "hook": "5 gym outfits, 1 spot. Rate them 1 to 10.", "src": "", "poster": ""}, {"cat": "travel", "sub": "Airbnb stays", "product": "Airbnb", "style": "Brand awareness", "hook": "Come inside the prettiest Airbnb I've ever stayed in.", "src": "", "poster": ""}, {"cat": "travel", "sub": "Airbnb stays", "product": "Airbnb", "style": "Day in the life", "hook": "Slow morning in an Airbnb: pastries in bed, bubble bath.", "src": "", "poster": ""}, {"cat": "travel", "sub": "Airbnb stays", "product": "Airbnb", "style": "Couples demo", "hook": "Mike thinks he can win a pillow fight. He cannot.", "src": "", "poster": ""}, {"cat": "travel", "sub": "Airbnb stays", "product": "Airbnb", "style": "Trending", "hook": "The Airbnb weekend that was nothing but us.", "src": "", "poster": ""}, {"cat": "beauty", "sub": "Makeup", "product": "Maybelline Grippy primer serum", "style": "Product ASMR, no voiceover", "hook": "The primer serum that grips your makeup for 24 hours.", "src": "videos/maybelline-grippy-serum.mp4", "poster": "videos/maybelline-grippy-serum.jpg"}, {"cat": "beauty", "sub": "GRWM", "product": "NYX Fat Oil shimmer body butter", "style": "Talking to camera", "hook": "I need to put you on, because the shimmer on this is incredible.", "src": "videos/nyx-shimmer-butter-demo.mp4", "poster": "videos/nyx-shimmer-butter-demo.jpg"}, {"cat": "beauty", "sub": "GRWM", "product": "Everyday makeup", "style": "GRWM, no voiceover", "hook": "Get ready with me: soft glam in 18 seconds.", "src": "videos/makeup-grwm.mp4", "poster": "videos/makeup-grwm.jpg"}, {"cat": "beauty", "sub": "Makeup", "product": "Maybelline Sky High mascara", "style": "Talking to camera, honest review", "hook": "I'm very loyal to my one mascara, so trying a new one is a big deal.", "src": "videos/maybelline-sky-high.mp4", "poster": "videos/maybelline-sky-high.jpg"}, {"cat": "beauty", "sub": "Unboxings", "product": "L'Oréal setting mist (PR)", "style": "Talking to camera, unboxing", "hook": "I got sent a giant version of my setting mist.", "src": "videos/loreal-setting-mist.mp4", "poster": "videos/loreal-setting-mist.jpg"}, {"cat": "beauty", "sub": "Fragrance", "product": "Perfume, what's in my bag", "style": "Quick edit, no voiceover", "hook": "The one thing always in my bag.", "src": "videos/in-my-bag.mp4", "poster": "videos/in-my-bag.jpg"}, {"cat": "beauty", "sub": "Personal care", "product": "Colgate Max White", "style": "Voiceover", "hook": "How I keep my smile white this festive season.", "src": "videos/colgate-max-white.mp4", "poster": "videos/colgate-max-white.jpg"}, {"cat": "skincare", "sub": "Routines", "product": "Morning skincare routine", "style": "GRWM, no voiceover", "hook": "Get ready with me: my morning skincare routine.", "src": "videos/skincare-routine.mp4", "poster": "videos/skincare-routine.jpg"}, {"cat": "skincare", "sub": "Texture and ASMR", "product": "Garnier Vitamin C sorbet cream", "style": "Product ASMR, no voiceover", "hook": "That sorbet texture, up close.", "src": "videos/garnier-vitamin-c-sorbet.mp4", "poster": "videos/garnier-vitamin-c-sorbet.jpg"}, {"cat": "skincare", "sub": "Texture and ASMR", "product": "NYX Fat Oil shimmer body butter", "style": "Product ASMR, no voiceover", "hook": "Shimmer body butter, the most satisfying swirl.", "src": "videos/nyx-fat-oil-butter.mp4", "poster": "videos/nyx-fat-oil-butter.jpg"}, {"cat": "hair", "sub": "Haircare routines", "product": "Aussie Miracle Curls", "style": "No voiceover, shower routine", "hook": "My curl routine, from wash to defined.", "src": "videos/aussie-curl-routine.mp4", "poster": "videos/aussie-curl-routine.jpg"}, {"cat": "food", "sub": "Recipes and drinks", "product": "Kahlúa espresso martini", "style": "Voiceover, recipe", "hook": "Unpopular opinion, but regular espresso martinis are kind of bitter.", "src": "videos/kahlua-espresso-martini-voiceover.mp4", "poster": "videos/kahlua-espresso-martini-voiceover.jpg"}, {"cat": "food", "sub": "Recipes and drinks", "product": "Kahlúa espresso martini", "style": "No voiceover, quick edit", "hook": "Espresso martini, the Kahlúa way.", "src": "videos/kahlua-espresso-martini.mp4", "poster": "videos/kahlua-espresso-martini.jpg"}, {"cat": "food", "sub": "Seasonal", "product": "Aldi Specially Selected", "style": "Voiceover, hosting", "hook": "Bougie on a budget: festive hosting edition.", "src": "videos/aldi-specially-selected.mp4", "poster": "videos/aldi-specially-selected.jpg"}, {"cat": "food", "sub": "Date night", "product": "M&S Valentine's brunch", "style": "Couples, no voiceover", "hook": "This is your sign to have an M&S Valentine's brunch.", "src": "videos/ms-valentines-brunch.mp4", "poster": "videos/ms-valentines-brunch.jpg"}, {"cat": "food", "sub": "Hosting and home", "product": "Temu dinner table setting", "style": "No voiceover, styling", "hook": "Dinner table settings, Temu edition.", "src": "videos/temu-table-setting.mp4", "poster": "videos/temu-table-setting.jpg"}, {"cat": "food", "sub": "Home and cleaning", "product": "Dr. Beckmann laundry sheets", "style": "Couples, problem to solution", "hook": "This is Michael, and he comes home with the most pungent gym kit.", "src": "videos/dr-beckmann-laundry-sheets.mp4", "poster": "videos/dr-beckmann-laundry-sheets.jpg"}, {"cat": "food", "sub": "Restaurants and cafés", "product": "Turnips, Borough Market", "style": "Talking to camera", "hook": "You've heard of the viral chocolate strawberries, but Turnips is so much more.", "src": "videos/turnips-borough-market.mp4", "poster": "videos/turnips-borough-market.jpg"}, {"cat": "food", "sub": "Restaurants and cafés", "product": "Fulham House brunch", "style": "Voiceover, food review", "hook": "If you're looking for your next brunch spot, this is it.", "src": "videos/fulham-house-brunch.mp4", "poster": "videos/fulham-house-brunch.jpg"}, {"cat": "food", "sub": "Restaurants and cafés", "product": "Heidi, Chelsea", "style": "Voiceover, food review", "hook": "If you've not been to Heidi, you're missing out.", "src": "videos/heidi-chelsea.mp4", "poster": "videos/heidi-chelsea.jpg"}, {"cat": "food", "sub": "Restaurants and cafés", "product": "Swiss Butter", "style": "No voiceover, date night", "hook": "Come with us on date night.", "src": "videos/swiss-butter-date-night.mp4", "poster": "videos/swiss-butter-date-night.jpg"}, {"cat": "food", "sub": "Days and nights out", "product": "Alcotraz, London", "style": "Voiceover, immersive bar", "hook": "Have you ever smuggled alcohol into prison?", "src": "videos/alcotraz.mp4", "poster": "videos/alcotraz.jpg"}, {"cat": "food", "sub": "Days and nights out", "product": "Moco Museum, London", "style": "Voiceover, date night", "hook": "Come with us to a date night at a museum, but make it immersive.", "src": "videos/moco-museum.mp4", "poster": "videos/moco-museum.jpg"}, {"cat": "food", "sub": "Days and nights out", "product": "Gutterball, Ealing Broadway", "style": "No voiceover, countdown", "hook": "5 games, 1 night out at Gutterball.", "src": "videos/gutterball-ealing.mp4", "poster": "videos/gutterball-ealing.jpg"}, {"cat": "food", "sub": "Days and nights out", "product": "K Club Karaoke, Holborn", "style": "No voiceover, night out", "hook": "Neon, cocktails and karaoke: a night at K Club Holborn.", "src": "videos/k-club.mp4", "poster": "videos/k-club.jpg"}, {"cat": "food", "sub": "Days and nights out", "product": "The Cube, Canary Wharf", "style": "No voiceover, challenge", "hook": "Could you beat The Cube?", "src": "videos/the-cube-canary-wharf.mp4", "poster": "videos/the-cube-canary-wharf.jpg"}, {"cat": "food", "sub": "Days and nights out", "product": "Gripped London", "style": "Voiceover, adventure day", "hook": "If you're a fan of adrenaline, this is the place for you.", "src": "videos/gripped-london.mp4", "poster": "videos/gripped-london.jpg"}, {"cat": "food", "sub": "Pets", "product": "KatKin cat food", "style": "Voiceover, taste test", "hook": "Three identical bowls: which will she choose?", "src": "videos/katkin-taste-test.mp4", "poster": "videos/katkin-taste-test.jpg"}, {"cat": "food", "sub": "Pets", "product": "KatKin cat food", "style": "Talking hook, short cut", "hook": "My cat is a fussy eater, so is expensive food worth it?", "src": "videos/katkin-hook.mp4", "poster": "videos/katkin-hook.jpg"}, {"cat": "fitness", "sub": "Supplements", "product": "Freesoul electrolytes and protein", "style": "Talking to camera, unboxing", "hook": "Unbox my Freesoul order with me.", "src": "videos/freesoul-unboxing.mp4", "poster": "videos/freesoul-unboxing.jpg"}, {"cat": "fitness", "sub": "Gym days", "product": "Tesco high-protein dinner", "style": "Day in the life, voiceover", "hook": "Just finished at the gym: a quick high-protein dinner from Tesco.", "src": "videos/gym-to-dinner.mp4", "poster": "videos/gym-to-dinner.jpg"}, {"cat": "fitness", "sub": "Gym days", "product": "Wave Social members club", "style": "No voiceover, music cut", "hook": "Jiu-jitsu night at Wave.", "src": "videos/wave-social-club.mp4", "poster": "videos/wave-social-club.jpg"}, {"cat": "fashion", "sub": "Loungewear", "product": "M&S matching pyjamas", "style": "Couples, no voiceover", "hook": "Matching pyjamas: his and hers.", "src": "videos/ms-matching-pyjamas.mp4", "poster": "videos/ms-matching-pyjamas.jpg"}, {"cat": "fashion", "sub": "Outfits and transitions", "product": "Satin dress", "style": "Transition, trending sound", "hook": "Gym tee to satin dress in one hair flip.", "src": "videos/dress-transition.mp4", "poster": "videos/dress-transition.jpg"}, {"cat": "fashion", "sub": "Outfits and transitions", "product": "Summer outfit", "style": "Transition", "hook": "Shoes on, outfit done.", "src": "videos/outfit-transition.mp4", "poster": "videos/outfit-transition.jpg"}, {"cat": "fashion", "sub": "Outfits and transitions", "product": "Outfit of the day", "style": "Aesthetic, no voiceover", "hook": "Golden hour outfit of the day.", "src": "videos/ootd.mp4", "poster": "videos/ootd.jpg"}, {"cat": "fashion", "sub": "Try-on hauls", "product": "Rating outfits, part 2", "style": "Couples, try-on", "hook": "Part 2: he rates my outfits.", "src": "videos/rating-outfits.mp4", "poster": "videos/rating-outfits.jpg"}, {"cat": "travel", "sub": "Travel highlights", "product": "Airbnb staycation", "style": "Voiceover", "hook": "Forget a standard hotel, this is what a staycation reset actually looks like in an Airbnb.", "src": "videos/airbnb-staycation-voiceover.mp4", "poster": "videos/airbnb-staycation-voiceover.jpg"}, {"cat": "travel", "sub": "Travel highlights", "product": "Stoney Vibez Tours, Jamaica", "style": "Voiceover", "hook": "If you're going to Jamaica, you're going to want to listen up.", "src": "videos/stoney-vibez-voiceover.mp4", "poster": "videos/stoney-vibez-voiceover.jpg"}, {"cat": "travel", "sub": "Travel highlights", "product": "Himara Sea Escapes boat tour", "style": "No voiceover", "hook": "Himara Sea Escapes: hidden caves and the bluest water in Albania.", "src": "videos/himara-sea-escapes.mp4", "poster": "videos/himara-sea-escapes.jpg"}], "photos": [{"cat": "beauty", "title": "Perfume", "caption": "Scent of the season.", "shape": "tall", "src": ""}, {"cat": "food", "title": "Candles", "caption": "Candle on, phone off.", "shape": "wide", "src": ""}, {"cat": "food", "title": "Drinks", "caption": "3 drinks, 1 table, zero effort.", "shape": "tall", "src": ""}, {"cat": "wellness", "title": "Supplements", "caption": "My daily wellness stack, one counter.", "shape": "square", "src": ""}, {"cat": "fitness", "title": "Recovery kit", "caption": "Recovery kit, laid out.", "shape": "tall", "src": ""}, {"cat": "fashion", "title": "Pyjamas", "caption": "3 pyjama sets. Pick one.", "shape": "square", "src": ""}, {"cat": "fitness", "title": "Gym photo dump", "caption": "Gym photo dump.", "shape": "wide", "src": ""}, {"cat": "tech", "title": "Instax gifting", "caption": "Printed, framed, gifted.", "shape": "square", "src": ""}], "groups": [{"id": "beauty", "name": "Beauty & skincare", "cats": ["beauty", "skincare"]}, {"id": "hair", "name": "Hair", "cats": ["hair"]}, {"id": "food", "name": "Food & lifestyle", "cats": ["food"]}, {"id": "travel", "name": "Travel", "cats": ["travel"]}, {"id": "tech", "name": "Product & tech", "cats": ["tech"]}, {"id": "fitness", "name": "Fitness & wellness", "cats": ["fitness", "wellness"]}, {"id": "fashion", "name": "Fashion", "cats": ["fashion"]}]};
+const S = DATA.site, G = DATA.groups, V = DATA.videos, P = DATA.photos;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const full = S.full_name || S.name, first = full.split(' ')[0];
+
+/* ticker */
+const T = ['LONDON BASED','BEAUTY · SKINCARE · LIFESTYLE','OPEN FOR BRIEFS','VIDEO + PHOTO'];
+const run = T.map(esc).map(t => `<span>${t}</span>`).join('');
+$('tick').innerHTML = run.repeat(4);
+
+/* stickers: fine-line drawings of things from Nav's own videos, plus gold sparkles */
+const L = 'fill="#fbe3ea" stroke="#b84f74" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"';
+const N = 'fill="none" stroke="#b84f74" stroke-width="2.2" stroke-linecap="round"';
+const ST = {
+wash:`<svg viewBox="0 0 60 90"><path d="M18 22h24l4 10v46a6 6 0 0 1-6 6H20a6 6 0 0 1-6-6V32z" ${L}/><rect x="22" y="8" width="16" height="14" rx="3" ${L}/><path d="M22 48h16M22 54h10" ${N}/><path d="M20 36v34" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>`,
+jar:`<svg viewBox="0 0 80 70"><rect x="12" y="14" width="56" height="12" rx="4" ${L}/><path d="M14 26h52v30a6 6 0 0 1-6 6H20a6 6 0 0 1-6-6z" ${L}/><circle cx="40" cy="44" r="8" ${N}/></svg>`,
+perfume:`<svg viewBox="0 0 60 80"><rect x="22" y="6" width="16" height="12" rx="2" fill="#f3dc96" stroke="#b08a2e" stroke-width="2"/><path d="M26 18h8v6h-8z" ${L}/><rect x="10" y="24" width="40" height="50" rx="12" ${L}/><path d="M20 44h20" ${N}/><path d="M16 32v30" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>`,
+gun:`<svg viewBox="0 0 90 80"><rect x="10" y="14" width="56" height="22" rx="11" ${L}/><circle cx="72" cy="25" r="9" ${L}/><path d="M30 36l-6 34h16l2-34" ${L}/><path d="M18 25h30" ${N}/></svg>`,
+pills:`<svg viewBox="0 0 60 80"><rect x="16" y="8" width="28" height="12" rx="3" ${L}/><rect x="12" y="20" width="36" height="52" rx="7" ${L}/><rect x="18" y="36" width="24" height="18" rx="2" fill="#fff" stroke="#b84f74" stroke-width="2"/><ellipse cx="30" cy="45" rx="6" ry="3.5" ${N}/></svg>`,
+mug:`<svg viewBox="0 0 80 80"><path d="M14 30h42v28a12 12 0 0 1-12 12H26a12 12 0 0 1-12-12z" ${L}/><path d="M56 38h6a8 8 0 0 1 0 16h-6" ${N}/><path d="M14 30c3-8 10-6 12-12 5 5 12-3 18 2 5-4 12 2 12 10" fill="#fff" stroke="#b84f74" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+candle:`<svg viewBox="0 0 60 80"><path d="M30 6c-6 9-4 16 0 18 4-2 6-9 0-18z" fill="#f6d27a" stroke="#b08a2e" stroke-width="2"/><path d="M30 24v8" ${N}/><rect x="12" y="32" width="36" height="42" rx="6" ${L}/><path d="M20 50h20" ${N}/></svg>`,
+mic:`<svg viewBox="0 0 60 80"><rect x="16" y="8" width="28" height="40" rx="14" ${L}/><path d="M22 20h16M22 28h16M22 36h16" ${N}/><path d="M30 48v18M18 70h24" ${N}/></svg>`,
+star:`<svg viewBox="0 0 60 60"><path d="M30 4l5.5 18.5L54 30l-18.5 5.5L30 56l-5.5-20.5L6 30l18.5-7.5z" fill="#f3d27a" stroke="#c9a24c" stroke-width="1.5" stroke-linejoin="round"/></svg>`,
+spark:`<svg viewBox="0 0 60 60"><path d="M30 10l3 17 17 3-17 3-3 17-3-17-17-3 17-3z" fill="#f8c9d8"/></svg>`};
+const PLACE = [['wash','7%','16%',8,-5,5],['star','84%','9%',5,-12,12],['jar','12%','58%',9,-4,4],['perfume','85%','48%',7,5,-5],['mug','18%','86%',8.5,-5,5,'hide-s'],['candle','78%','80%',7.5,-5,5,'hide-s'],['gun','26%','5%',9,-3,4,'hide-s'],['pills','68%','28%',8,4,-4,'hide-s'],['mic','90%','70%',7,-6,6,'hide-s'],['spark','20%','36%',6,-10,10],['star','74%','64%',6,-10,10,'hide-s'],['spark','62%','8%',5.5,-12,12]];
+$('stickers').innerHTML = PLACE.map(([k,l,t,d,r1,r2,c]) => `<div class="stk ${c||''}" style="left:${l};top:${t};--d:${d}s;--r1:${r1}deg;--r2:${r2}deg" aria-hidden="true">${ST[k]}</div>`).join('');
+
+/* hero */
+$('name').textContent = full; $('fname').textContent = full;
+$('sub').textContent = S.subline || 'London-based content creator';
+const photo = src => src ? `<img src="${esc(src)}" alt="${esc(full)}">` : '<span class="slot">Your photo here</span>';
+$('photo').innerHTML = photo(S.hero_photo);
+const ICON = {Instagram:'<rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.1"/>',TikTok:'<path d="M16.6 3c.3 2.4 1.7 3.9 4 4v2.8a7 7 0 0 1-4-1.3v5.9c0 3.8-3.3 6.4-7 5.4-3.6-1-4.8-5.6-2.3-8.3 1.4-1.5 3.3-2 5.3-1.7v3c-.9-.3-2-.3-2.8.3-1.2.9-1.1 2.9.3 3.6 1.4.7 3.3 0 3.4-2V3h3.1z"/>'};
+const em = S.email || 'youremail@example.com';
+$('links').innerHTML = [['Instagram',S.instagram],['TikTok',S.tiktok]].map(([n,u]) => `<a class="i" href="${esc(u||'#top')}" aria-label="${n}"><svg viewBox="0 0 24 24">${ICON[n]}</svg></a>`).join('') + `<a class="m" href="mailto:${esc(em)}">${esc(em)}</a>`;
+$('mail').href = 'mailto:' + em; $('mail').textContent = em;
+
+/* videos */
+let group = G[0].id;
+$('pills').innerHTML = G.map(g=>[g.id,g.name]).map(([id,n]) => `<button class="pill" data-g="${id}" aria-pressed="${id===group}">${esc(n)}</button>`).join('');
+function renderV(){
+  const g = G.find(x => x.id === group);
+  const vids = V.map((v,i)=>[v,i]).filter(([v]) => g.cats.includes(v.cat));
+  const subs = [...new Set(vids.map(([v]) => v.sub))].sort((a,b) => vids.some(([v]) => v.sub===b && v.src) - vids.some(([v]) => v.sub===a && v.src));
+  $('vrows').innerHTML = subs.map((s,n) => {
+    const list = vids.filter(([v]) => v.sub===s).sort((a,b) => !!b[0].src - !!a[0].src);
+    return `<div class="vrow"><div class="head"><h3>${esc(s)}<small>${list.length} video${list.length>1?'s':''}</small></h3>${list.length>2?`<div class="arrows"><button class="arrow" data-t="vt${n}" data-d="-1" aria-label="Previous">‹</button><button class="arrow" data-t="vt${n}" data-d="1" aria-label="Next">›</button></div>`:''}</div>
+    <div class="track" id="vt${n}" tabindex="0" aria-label="${esc(s)} videos">${list.map(([v,i]) => `<div class="vc">${v.src
+      ? `<button class="v" data-i="${i}" aria-label="Play ${esc(v.product)}">${v.poster?`<img src="${esc(v.poster)}" alt="" loading="lazy">`:''}<span class="play"></span></button>`
+      : `<div class="v"><span class="ico">${esc(v.product[0])}</span><span class="soon">coming soon</span></div>`}
+      <b>${esc(v.product)}</b><span class="st">${esc(v.style)}</span><q>${esc(v.hook)}</q></div>`).join('')}</div></div>`;
+  }).join('') || '<p class="wrap">Videos for this niche are coming soon.</p>';
+  for (const b of $('pills').children) b.setAttribute('aria-pressed', b.dataset.g === group);
+}
+$('pills').addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (b) { group = b.dataset.g; renderV(); } });
+$('vrows').addEventListener('click', e => { const a = e.target.closest('[data-t]'); if (a) slide(a.dataset.t, +a.dataset.d); });
+$('vrows').addEventListener('keydown', e => { const tr = e.target.closest('.track'); if (!tr) return; if (e.key==='ArrowRight') slide(tr.id,1); if (e.key==='ArrowLeft') slide(tr.id,-1); });
+renderV();
+const slide = (id, dir) => { const t = $(id); t.scrollBy({left: dir * t.clientWidth * .6, behavior:'smooth'}); };
+$('pprev').onclick = () => slide('ptrack', -1); $('pnext').onclick = () => slide('ptrack', 1);
+for (const id of ['ptrack']) $(id).addEventListener('keydown', e => { if (e.key==='ArrowRight') slide(id,1); if (e.key==='ArrowLeft') slide(id,-1); });
+
+/* photos */
+$('ptrack').innerHTML = [...P].sort((a,b) => !!b.src - !!a.src).map(p => `<figure class="ph" style="margin-inline:0;margin-bottom:0">${p.src?`<img src="${esc(p.src)}" alt="${esc(p.title)}" loading="lazy">`:`<span>${esc(p.title)}<br>coming soon</span>`}</figure>`).join('');
+
+/* about */
+$('aboutText').innerHTML = (S.about||[]).length ? S.about.map(t => `<p style="margin-top:12px">${esc(t)}</p>`).join('') : '<div class="blank">Your description goes here</div>';
+const F = S.fun_facts || [['based in','London'],['I create for','beauty, food, tech, fitness & more'],['on camera','voiceover, ASMR & talking to camera'],['I also film','couples content']];
+$('facts').innerHTML = F.map(([k,v]) => `<div class="fact"><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('');
+
+/* player */
+const dlg = $('dlg'), dv = $('dlgv');
+$('vrows').addEventListener('click', e => { const b = e.target.closest('button.v'); if (!b) return; dv.src = V[+b.dataset.i].src; try { dlg.showModal(); dv.play().catch(()=>{}); } catch(err) {} });
+const close = () => { dv.pause(); dlg.close(); };
+$('dlgx').addEventListener('click', close);
+dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
+dlg.addEventListener('close', () => dv.pause());
+
+/* form */
+const form = $('form'), st = $('status'), btn = $('send');
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!form.checkValidity()) { st.textContent = 'Please add your name, email and brief.'; return; }
+  if (!S.web3forms_key) { st.textContent = 'Preview only: nothing was sent. Once the form key is added, this goes to my inbox.'; return; }
+  const fd = new FormData(form);
+  fd.append('access_key', S.web3forms_key);
+  fd.append('subject', 'New UGC brief from ' + (fd.get('brand') || fd.get('name')));
+  btn.disabled = true; st.textContent = 'Sending...';
+  try {
+    const j = await (await fetch('https://api.web3forms.com/submit', {method:'POST', body:fd})).json();
+    if (!j.success) throw 0;
+    st.textContent = 'Thank you, your brief is in!'; form.reset();
+  } catch(err) { st.textContent = 'That didn\'t send. Please email ' + em + '.'; }
+  btn.disabled = false;
+});
+
+/* pages: each nav tab is its own page */
+const PAGES = [...document.querySelectorAll('.page')].map(p => p.id);
+function show(){
+  const id = PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
+  for (const p of PAGES) $(p).hidden = p !== id;
+  for (const a of document.querySelectorAll('.nav a')) {
+    if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  }
+  window.scrollTo(0, 0);
+}
+addEventListener('hashchange', show);
+show();
+}
+</script>
+</body>
+</html>
