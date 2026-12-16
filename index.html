@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nav Jassy · UGC portfolio</title>
-<meta name="claude:search" content="A playful UGC creator portfolio in pale pink with a sage scrolling ticker, floating soft 3D objects (a plane, cloud, cocktail, plate, skincare bubbles, perfume, claw clip, phone gimbal, laptop, dumbbell, handbag, heart) and gold stars around a centred photo and script name, with an about section and fun-fact cards under it. Separate pages for home, video portfolio, photos, travel and contact: visitors swipe a video carousel filtered by niche pills, browse a photo carousel and send a brief through a contact form. Like a creator media kit or link-in-bio page.">
+<meta name="claude:search" content="A playful UGC creator portfolio in pale pink with a sage scrolling ticker, floating soft 3D objects (a plane, cloud, cocktail, plate, skincare bubbles, perfume, phone gimbal, laptop, dumbbell, heart) and gold stars around a centred photo and script name, with an about section and fun-fact cards under it. Separate pages for home, video portfolio, photos, travel and contact: visitors swipe a video carousel filtered by niche pills, browse a photo carousel and send a brief through a contact form. Like a creator media kit or link-in-bio page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -241,22 +241,20 @@ star:`<svg viewBox="0 0 60 60"><defs><linearGradient id="sg" x1="0" y1="0" x2="1
 spark:`<svg viewBox="0 0 60 60"><path d="M30 10l3 17 17 3-17 3-3 17-3-17-17-3 17-3z" fill="#f8c9d8"/></svg>`};
 /* [object, left, top, max size px, float seconds, tilt from, tilt to, class] */
 const PLACE = [
- ['cocktail','10%','8%',90,7,-6,6],
- ['cloud','80%','7%',129,9,-2,2],
- ['star','27%','5%',42,5,-12,12,'hide-s'],
- ['bubbles','15%','40%',81,8,-4,4],
- ['gimbal','82%','34%',87,7.5,5,-5],
- ['laptop','6%','66%',120,8.5,-3,3,'hide-s'],
- ['plane','83%','62%',129,9,-4,4],
- ['heart','70%','22%',56,6,-8,8,'hide-s'],
- ['plate','16%','88%',115,8,-3,3,'hide-s'],
- ['dumbbell','74%','86%',101,7,-5,5,'hide-s'],
- ['bag','90%','88%',81,7.5,4,-4,'hide-s'],
- ['perfume','25%','20%',64,7,-6,6,'hide-s'],
- ['clip','3%','30%',87,8,-5,5,'hide-s'],
- ['star','62%','12%',34,5.5,-12,12,'hide-s'],
- ['spark','30%','46%',31,6,-10,10],
- ['star','76%','50%',31,6,-10,10,'hide-s']];
+ ['cocktail','9%','9%',90,7,-6,6],
+ ['perfume','22%','27%',64,7,-6,6,'hide-s'],
+ ['bubbles','10%','45%',81,8,-4,4],
+ ['laptop','20%','64%',120,8.5,-3,3,'hide-s'],
+ ['plate','8%','84%',115,8,-3,3,'hide-s'],
+ ['cloud','80%','8%',129,9,-2,2],
+ ['heart','72%','26%',56,6,-8,8,'hide-s'],
+ ['gimbal','86%','43%',87,7.5,5,-5],
+ ['plane','74%','63%',129,9,-4,4],
+ ['dumbbell','86%','83%',101,7,-5,5,'hide-s'],
+ ['star','29%','6%',42,5,-12,12,'hide-s'],
+ ['star','64%','11%',34,5.5,-12,12,'hide-s'],
+ ['spark','28%','84%',30,6,-10,10],
+ ['star','67%','48%',30,6,-10,10,'hide-s']];
 $('stickers').innerHTML = PLACE.map(([k,l,t,s,d,r1,r2,c]) => `<div class="stk ${c||''}" style="left:${l};top:${t};--s:${s}px;--d:${d}s;--r1:${r1}deg;--r2:${r2}deg" aria-hidden="true">${ST[k]}</div>`).join('');
 
 /* hero */
