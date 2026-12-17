@@ -109,6 +109,9 @@ header .wrap{display:flex;align-items:center;gap:18px;min-height:64px;flex-wrap:
 .item.wide{flex-basis:clamp(340px,40vw,430px)}
 .item.wide .vid{aspect-ratio:16/9}
 @media(max-width:560px){.item.wide{flex-basis:88vw}}
+/* landscape card: video sits in the middle of the row, captions line up with the portrait ones */
+.item.wide .vid{margin-block:calc((clamp(190px,21vw,240px)*16/9 - clamp(340px,40vw,430px)*9/16)/2)}
+@media(max-width:560px){.item.wide .vid{margin-block:calc((66vw*16/9 - 88vw*9/16)/2)}}
 dialog.wide{width:min(94vw,900px)}
 dialog.wide video{aspect-ratio:16/9}
 .vid .play{position:absolute;left:50%;top:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;background:rgba(40,30,26,.55);display:grid;place-items:center}
