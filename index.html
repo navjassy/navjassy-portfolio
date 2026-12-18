@@ -375,7 +375,7 @@ show();
     + [[14,0,2,6],[6,4,2,2],[8,6,2,2],[22,4,2,2],[20,6,2,2],[2,12,4,2],[24,12,4,2]].map(([x,y,w,h])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}"/>`).join('') + '</svg>';
   addEventListener('mousedown', e => {
     const b = document.createElement('div'); b.className = 'cburst'; b.innerHTML = B;
-    b.style.left = (e.clientX - 15 + 1) + 'px'; b.style.top = (e.clientY - 22) + 'px';
+    b.style.left = (e.clientX - 15 + 1) + 'px'; b.style.top = (e.clientY - 17) + 'px';
     document.body.appendChild(b); setTimeout(() => b.remove(), 500);
   });
   addEventListener('mousemove', e => {
