@@ -163,6 +163,15 @@ dialog .x{position:absolute;top:-54px;right:0;width:44px;height:44px;border-radi
 .deliver{padding:44px 0 10px;text-align:center}.deliver h2{font:400 clamp(30px,4vw,44px)/1.1 var(--serif);color:var(--brown);margin-bottom:22px}
 .dgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;text-align:left}.dcard{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:20px}.dcard b{display:block;font:400 21px/1.2 var(--serif);color:var(--brown);margin-bottom:6px}.dcard p{margin:0;color:var(--soft);font-size:15px}
 @media(max-width:860px){.dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:460px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+
+/* black & white arrow cursor + click burst (Nav 18 Dec); laptops only */
+@media (hover:hover) and (pointer:fine){
+  html,body,a,button,[role=button],label,summary,.tab,.vc,img,video{cursor:url("photos/cursor-arrow-black.svg") 3 3,auto!important}
+  input,textarea{cursor:text!important}
+  .tburst{position:fixed;width:26px;height:26px;pointer-events:none;z-index:9999;transform-origin:100% 100%;animation:tburst .45s ease-out forwards}
+  @keyframes tburst{0%{transform:scale(.55);opacity:1}60%{opacity:1}100%{transform:scale(1.15);opacity:0}}
+}
+@media (prefers-reduced-motion:reduce){.tburst{display:none}}
 </style>
 </head>
 <body>
@@ -348,6 +357,19 @@ form.addEventListener('submit', async e => {
   btn.disabled = false;
 });
 }
+</script>
+<script>
+/* click: short black lines burst out round the arrow tip (Nav's reference) */
+(() => {
+  if (!matchMedia('(hover:hover) and (pointer:fine)').matches || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const B = '<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26" stroke="#000" stroke-width="2" stroke-linecap="round" fill="none">'
+    + '<path d="M17 3v3.2M24 6.5l-2.3 2.3M3 17h3.2M6.5 24l2.3-2.3M8 7.5l2.3 2.3"/></svg>';
+  addEventListener('mousedown', e => {
+    const b = document.createElement('div'); b.className = 'tburst'; b.innerHTML = B;
+    b.style.left = (e.clientX - 24) + 'px'; b.style.top = (e.clientY - 24) + 'px';
+    document.body.appendChild(b); setTimeout(() => b.remove(), 500);
+  });
+})();
 </script>
 </body>
 </html>
