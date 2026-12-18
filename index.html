@@ -160,8 +160,8 @@ dialog.wide{width:min(94vw,900px)}dialog.wide video{aspect-ratio:16/9}
 
 /* Nav's pink pixel hand cursor (18 Dec, tools/pixel_cursor.py) + tiny sparkles; laptops only; no ring */
 @media (hover:hover) and (pointer:fine){
-  html,body{cursor:url("photos/cursor.svg") 12 2,auto}
-  a,button,.pill,.btn,.v,.arrow,[role=button],label,summary,dialog .x{cursor:url("photos/cursor-link.svg") 12 2,pointer!important}
+  html,body{cursor:url("photos/cursor.svg?v=2") 10 2,auto}
+  a,button,.pill,.btn,.v,.arrow,[role=button],label,summary,dialog .x{cursor:url("photos/cursor-link.svg?v=2") 10 2,pointer!important}
   input,textarea{cursor:text!important}
   .cspark{position:fixed;width:7px;height:7px;pointer-events:none;z-index:9998;background:#f2a6c2;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:cspark .7s ease-out forwards}
   @keyframes cspark{to{transform:translateY(14px) scale(.2) rotate(90deg);opacity:0}}
