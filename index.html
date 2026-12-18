@@ -100,9 +100,9 @@ h2.s{font:italic 600 clamp(44px,6vw,68px)/1.1 var(--script);color:var(--rose);ma
 .lux .tag{background:none;color:#a8863d;font-weight:700;font-size:13px;padding:0}
 .lux h2.s{color:#1f1416;font-weight:500}
 .lux h2.s::after{content:"";display:block;width:64px;height:1px;background:#c9a24c;margin:18px auto 0}
-.lux .pill{border:1px solid #d9c9bd;color:#1f1416;font-weight:600;background:#fff}
-.lux .pill:hover{border-color:#1f1416}
-.lux .pill[aria-pressed=true]{background:#1f1416;border-color:#1f1416;color:#fff}
+.lux .pill{border:1.5px solid var(--rose);color:var(--rose);font-weight:700;font-size:15.5px;min-height:44px;padding:0 19px;background:#fff}
+.lux .pill:hover{background:var(--pink)}
+.lux .pill[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#fff}
 .lux .vrow h3{color:#1f1416}
 .lux .vrow h3 small{color:#a8863d}
 .lux .v{background:#f7ece8;box-shadow:0 22px 40px -28px rgba(31,20,22,.45);border-radius:16px}
@@ -157,6 +157,19 @@ dialog.wide{width:min(94vw,900px)}dialog.wide video{aspect-ratio:16/9}
 .photo.cut{width:min(430px,88vw);aspect-ratio:942/800;overflow:visible;background:none;box-shadow:none;border-radius:0}
 .photo.cut::before{content:"";position:absolute;left:12%;right:12%;top:2%;bottom:0;border-radius:999px 999px 28px 28px;background:linear-gradient(180deg,#f9d3df,#f3b5c9);box-shadow:0 26px 50px -26px rgba(184,79,116,.55)}
 .photo.cut img{position:relative;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 10px 18px rgba(120,60,80,.18))}
+
+/* pink animated cursor (18 Dec): pink arrow + soft trailing ring with sparkles; laptops only */
+@media (hover:hover) and (pointer:fine){
+  html,body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='32' viewBox='0 0 28 32'%3E%3Cpath d='M3 2 L3 25 L9.5 19.5 L14 29 L18 27.2 L13.6 18 L22 18 Z' fill='%23e98aad' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2,auto}
+  a,button,.pill,[role=button],label,summary{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='32' viewBox='0 0 28 32'%3E%3Cpath d='M3 2 L3 25 L9.5 19.5 L14 29 L18 27.2 L13.6 18 L22 18 Z' fill='%23b84f74' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2,pointer}
+  input,textarea{cursor:text}
+  #cring{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2px solid rgba(233,138,173,.75);background:rgba(246,211,222,.18);pointer-events:none;z-index:9999;transition:width .2s,height .2s,margin .2s,background .2s,opacity .3s;opacity:0}
+  #cring.on{opacity:1}
+  #cring.big{width:54px;height:54px;margin:-27px 0 0 -27px;background:rgba(246,211,222,.35)}
+  .cspark{position:fixed;width:7px;height:7px;pointer-events:none;z-index:9998;background:#f2a6c2;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:cspark .7s ease-out forwards}
+  @keyframes cspark{to{transform:translateY(14px) scale(.2) rotate(90deg);opacity:0}}
+}
+@media (prefers-reduced-motion:reduce){#cring,.cspark{display:none}}
 </style>
 </head>
 <body>
@@ -180,24 +193,24 @@ dialog.wide{width:min(94vw,900px)}dialog.wide video{aspect-ratio:16/9}
   <a class="btn dark" href="#videos">View my portfolio</a>
 </section>
 
+
+
+
+<section class="sec pinkband about" id="about" data-with="home"><div class="wrap">
+  <div><span class="tag">About me</span><h2 class="s" id="hiii">Hey, I'm Nav</h2><div id="aboutText"></div></div>
+  <div><p style="margin-bottom:12px;color:var(--soft)">This is a bit about me</p><div class="facts" id="facts"></div></div>
+</div></section>
+<section class="sec page" id="photos">
+  <div class="wrap"><span class="tag">UGC photos</span><h2 class="s">Photos</h2></div>
+  <div class="carousel"><div class="track" id="ptrack" tabindex="0" aria-label="Photos"></div></div>
+  <div class="arrows"><button class="arrow" id="pprev" aria-label="Previous">‹</button><button class="arrow" id="pnext" aria-label="Next">›</button></div>
+</section>
 <section class="sec center lux page" id="videos">
   <span class="tag">UGC portfolio</span>
   <h2 class="s">The work</h2>
   <div class="pills wrap" id="pills"></div>
   <div id="vrows"></div>
 </section>
-
-<section class="sec page" id="photos">
-  <div class="wrap"><span class="tag">Gallery</span><h2 class="s">Photos</h2></div>
-  <div class="carousel"><div class="track" id="ptrack" tabindex="0" aria-label="Photos"></div></div>
-  <div class="arrows"><button class="arrow" id="pprev" aria-label="Previous">‹</button><button class="arrow" id="pnext" aria-label="Next">›</button></div>
-</section>
-
-<section class="sec pinkband about" id="about" data-with="home"><div class="wrap">
-  <div><span class="tag">About me</span><h2 class="s" id="hiii">Hey, I'm Nav</h2><div id="aboutText"></div></div>
-  <div><p style="margin-bottom:12px;color:var(--soft)">This is a bit about me</p><div class="facts" id="facts"></div></div>
-</div></section>
-
 <section class="sec contact center page" id="contact"><div class="wrap"><div class="card">
   <span class="tag">Get started</span>
   <h2 class="s">Let's work together</h2>
@@ -341,7 +354,8 @@ const PAGES = [...document.querySelectorAll('.page')].map(p => p.id);
 if (location.hash === '#about') { history.replaceState(null, '', '#home'); }
 function show(){
   const id = PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
-  for (const p of PAGES) $(p).hidden = p !== id;
+  const ALSO = {home: ['photos','videos']}; /* home test (18 Dec): photo strip + portfolio under About */
+  for (const p of PAGES) $(p).hidden = p !== id && !(ALSO[id]||[]).includes(p);
   for (const x of document.querySelectorAll('[data-with]')) x.hidden = x.dataset.with !== id;
   for (const a of document.querySelectorAll('.nav a')) {
     if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
@@ -351,6 +365,24 @@ function show(){
 addEventListener('hashchange', show);
 show();
 }
+</script>
+<script>
+/* pink cursor ring + sparkles */
+(() => {
+  if (!matchMedia('(hover:hover) and (pointer:fine)').matches || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const r = document.createElement('div'); r.id = 'cring'; document.body.appendChild(r);
+  let x = -100, y = -100, rx = x, ry = y, last = 0;
+  addEventListener('mousemove', e => {
+    x = e.clientX; y = e.clientY; r.classList.add('on');
+    r.classList.toggle('big', !!e.target.closest('a,button,.pill,[role=button],img,video'));
+    const t = performance.now();
+    if (t - last > 70) { last = t; const p = document.createElement('i'); p.className = 'cspark';
+      p.style.left = (x + 8 + Math.random()*8) + 'px'; p.style.top = (y + 10 + Math.random()*8) + 'px';
+      document.body.appendChild(p); setTimeout(() => p.remove(), 750); }
+  });
+  addEventListener('mouseout', e => { if (!e.relatedTarget) r.classList.remove('on'); });
+  (function loop(){ rx += (x - rx) * .22; ry += (y - ry) * .22; r.style.transform = `translate(${rx}px,${ry}px)`; requestAnimationFrame(loop); })();
+})();
 </script>
 </body>
 </html>
