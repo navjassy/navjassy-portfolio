@@ -180,11 +180,11 @@ dialog .x{position:absolute;top:-54px;right:0;width:44px;height:44px;border-radi
 .hphotos figure{margin:0;position:relative;overflow:hidden;border-radius:14px;aspect-ratio:4/5;background:#e9e0d4}
 .hphotos img{width:100%;height:100%;object-fit:cover}
 .hphotos .pcap{position:absolute;left:0;right:0;bottom:0;padding:26px 8px 10px;background:linear-gradient(transparent,rgba(40,28,22,.62));color:#fff;font:500 11px/1.3 var(--caps);letter-spacing:.12em;text-transform:uppercase}
-.best{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
-@media(max-width:860px){.best{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}
-.hphotos .more{justify-content:flex-end;margin:14px 0 10px}
+.hphotos .more{justify-content:center;margin:16px 0 0}
 .arrows2{display:flex;gap:8px}.arrows2 button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--ivory);color:var(--brown);cursor:pointer;font-size:18px}
-.strip{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(130px,13vw,170px);gap:10px;overflow-x:auto;scrollbar-width:none}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 50px)/6);scroll-snap-type:x mandatory;gap:10px;overflow-x:auto;scrollbar-width:none}
+.strip figure{scroll-snap-align:start}
+@media(max-width:860px){.strip{grid-auto-columns:calc((100% - 20px)/2.4)}}
 body.onhome #v-portfolio .pagehead{display:none}
 </style>
 </head>
@@ -226,9 +226,8 @@ body.onhome #v-portfolio .pagehead{display:none}
   </div>
   <div class="hphotos"><div class="wrap">
     <p class="kick">UGC photography</p><h2>Travel photos</h2>
-    <div class="best" id="best"></div>
-    <div class="rowhead more"><div class="arrows2"><button data-m="-1" aria-label="Previous photos">‹</button><button data-m="1" aria-label="Next photos">›</button></div></div>
     <div class="strip" id="strip"></div>
+    <div class="rowhead more"><div class="arrows2"><button data-m="-1" aria-label="Previous photos">‹</button><button data-m="1" aria-label="Next photos">›</button></div></div>
   </div></div>
   </div>
 </section>
@@ -335,8 +334,7 @@ $('prows').innerHTML = rows.map(([name,ps]) => `<div class="row"><div class="row
   const fig = p => `<figure><img src="${esc(p.src)}" alt="${esc(p.title)}" loading="lazy"><span class="pcap">${esc(p.title)}</span></figure>`;
   const slug = p => p.src.split('/').pop().replace('.jpg','');
   const have = P.filter(p => p.src);
-  $('best').innerHTML = PICK.map(s => have.find(p => slug(p) === s)).filter(Boolean).map(fig).join('');
-  $('strip').innerHTML = have.filter(p => !PICK.includes(slug(p))).map(fig).join('');
+  $('strip').innerHTML = [...PICK.map(s => have.find(p => slug(p) === s)).filter(Boolean), ...have.filter(p => !PICK.includes(slug(p)))].map(fig).join('');
   document.querySelector('.arrows2').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b) $('strip').scrollBy({left: +b.dataset.m * $('strip').clientWidth * .8, behavior:'smooth'}); });
 }
 
